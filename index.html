@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="particulas"></div>
+    <nav class="navegacao">
+        <ul class="menu">
+            <li>
+                <a href="#inicio" class="menu-link">Inicio</a>
+            </li>
+            <li>
+                <a href="#sobre" class="menu-link">Sobre</a>
+            </li>
+            <li>
+                <a href="#projetos" class="menu-link">Projetos</a>
+            </li>
+            <li>
+                <a href="#hardSkills" class="menu-link">Hard Skills</a>
+            </li>
+            <li>
+                <a href="#experiencia" class="menu-link">Experiência</a>
+            </li>
+            <li>
+                <a href="#contato" class="menu-link">Contato</a>
+            </li>
+        </ul>
+    </nav>
+
+    <main id="inicio" class="cabecalho">
+        <img src="img/foto-perfil.png" alt="Foto de Jefferson Silva" class="foto-perfil">
+        <h1>Jefferson Silva Geronimo</h1>
+        <p class="cabecalho-sub-titulo">Desenvolvedor de Software</p>
+        <div class="cabecalho-redes-sociais">
+            <a href="https://www.linkedin.com/in/jefferson-silva-geronimo-912229265/">
+                <img src="img/redes-sociais/linkedin-original.svg" alt="Icone do Linkedin" class="icone-linkedin">
+            </a>
+            <a href="https://github.com/Jefferson-Silva-Geronimo">
+                <img src="img/redes-sociais/github-original.svg" alt="Icone do GitHub" class="icone-github">
+            </a>
+        </div>
+    </main>
+
+    <section id="sobre" class="sobre">
+        <h2 class="sobre-titulo">Sobre Mim</h2>
+        <div class="sobre-caixa">
+            <p class="sobre-paragrafo">
+                Olá! Sou um desenvolvedor backend em formação, com experiência prática na criação de APIs REST utilizando Java e Spring Boot, manipulação de dados com MySQL e SQL, uso do Postman para testes de requisições HTTP e implementação de microsserviços conectados via OpenFeign e Eureka. Além disso, possuo uma base em HTML, CSS e JavaScript, que me permite ter uma visão mais completa do desenvolvimento web. <br><br>Minha paixão por programação começou ainda na infância, quando tive o primeiro contato com Python através de um curso online do professor Gustavo Guanabara (Curso em Vídeo). Desde então, venho me dedicando de forma autodidata ao aprendizado contínuo. Sou uma pessoa organizada, que gosta de trabalhar em equipe e está sempre em busca de desafios reais, onde possa aplicar suas habilidades técnicas e contribuir para soluções eficientes, sustentáveis e inovadoras.
+            </p>
+        </div>
+    </section>
+
+    <section id="projetos" class="projetos">
+        <h2 class="projetos-titulo">Meus Projetos</h2>
+        <div class="projetos-caixa">
+            <a href="https://github.com/Jefferson-Silva-Geronimo/ToDoList" class="projetos-card">
+                <img src="img/todolist-projeto-print.png" alt="Projeto ToDoList Foto" class="projeto-imagem">
+                <div class="caixa-textos-projetos">
+                    <h3 class="titulo-projeto">ToDoList - FullStack</h3>
+                    <p class="paragrafo-projeto">Aplicação fullstack de gerenciamento de tarefas (ToDo List), onde usuários podem criar, editar, visualizar e excluir tarefas de forma simples. O frontend foi desenvolvido em HTML, CSS e JavaScript, enquanto o backend, em Java com Spring Boot, gerencia a lógica da aplicação e a persistência no MySQL via Spring Data JPA. O projeto também utiliza Docker para padronizar o ambiente e facilitar o deploy.</p>
+                </div>
+            </a>
+            <a href="https://github.com/Jefferson-Silva-Geronimo/SistemaDePagamentosMS" class="projetos-card">
+                <img src="img/sistemadepagamento-projeto-print.png" alt="Projeto de microserviço de um sistema de pagamento foto" class="projeto-imagem">
+                <div class="caixa-textos-projetos">
+                    <h3 class="titulo-projeto">Sistema de Pagamento - Microserviço</h3>
+                    <p class="paragrafo-projeto">Aplicação com arquitetura de microsserviços que simula o fluxo de pedidos e pagamentos em um sistema distribuído. Conta com quatro serviços: Eureka Server, API Gateway, Pedidos e Pagamentos, que se comunicam via REST utilizando Feign e Resilience4j para tolerância a falhas. O projeto inclui controle de status, versionamento de banco de dados com Flyway e pode ser testado facilmente no Postman.</p>
+                </div>
+            </a>
+
+            <a href="https://github.com/Jefferson-Silva-Geronimo/task-manager-api" class="projetos-card">
+                <img src="img/taskmanagerapi-projeto-print.png" alt="Task Manager API Foto" class="projeto-imagem">
+                <div class="caixa-textos-projetos">
+                    <h3 class="titulo-projeto">Task Manager API</h3>
+                    <p class="paragrafo-projeto">Este projeto implementa um CRUD (Create, Read, Update, Delete) simples para o gerenciamento de tarefas. Ele permite que os usuários adicionem, visualizem, editem e excluam tarefas de forma intuitiva.</p>
+                </div>
+            </a>
+
+            <a href="https://github.com/Jefferson-Silva-Geronimo/gerenciamento-de-usuarios" class="projetos-card">
+                <img src="img/gerenciamentodeusuarios-projeto-api.png" alt="Gerenciamento de usuários API Foto" class="projeto-imagem">
+                <div class="caixa-textos-projetos">
+                    <h3 class="titulo-projeto">Gerenciamento de Usuários API</h3>
+                    <p class="paragrafo-projeto">API RESTful desenvolvida em Java com Spring Boot para gerenciar usuários, implementando operações de CRUD (Create, Read, Update, Delete). Oferece endpoints para criar, consultar, atualizar, deletar e listar usuários de forma eficiente e estruturada.</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section class="hardSkills" id="hardSkills">
+        <h2 class="skills-titulo">Hard Skills</h2>
+        <div class="skills-caixa">
+            <div class="skills-card">
+                <img src="img/linguagens/java-original.svg" alt="Icone Java" class="skills-imagem">
+                <h3 class="skills-nome">Java</h3>
+            </div>
+                <div class="skills-card">
+                <img src="img/linguagens/spring-original.svg" alt="Icone Spring" class="skills-imagem">
+                <h3 class="skills-nome">Spring Boot</h3>
+            </div>
+                <div class="skills-card">
+                <img src="img/linguagens/mysql-original.svg" alt="Icone MySQL" class="skills-imagem">
+                <h3 class="skills-nome">MySQL</h3>
+            </div>
+                <div class="skills-card">
+                <img src="img/linguagens/python-original.svg" alt="Icone Python" class="skills-imagem">
+                <h3 class="skills-nome">Python</h3>
+            </div>
+                <div class="skills-card">
+                <img src="img/linguagens/javascript-original.svg" alt="Icone Javascript" class="skills-imagem">
+                <h3 class="skills-nome">Javascript</h3>
+            </div>
+                <div class="skills-card">
+                <img src="img/linguagens/html5-original.svg" alt="Icone HTML5" class="skills-imagem">
+                <h3 class="skills-nome">HTML5</h3>
+            </div>
+                <div class="skills-card">
+                <img src="img/linguagens/css3-original.svg" alt="Icone CSS3" class="skills-imagem">
+                <h3 class="skills-nome">CSS3</h3>
+            </div>
+                <div class="skills-card">
+                <img src="img/linguagens/docker-original.svg" alt="Icone Docker" class="skills-imagem">
+                <h3 class="skills-nome">Docker</h3>
+            </div>
+                <div class="skills-card">
+                <img src="img/linguagens/figma-original.svg" alt="Icone Figma" class="skills-imagem">
+                <h3 class="skills-nome">Figma</h3>
+            </div>
+        </div>
+    </section>
+
+    <section class="experiencia" id="experiencia">
+        <h2 class="experiencia-titulo">Experiência Profissional</h2>
+        <div class="experiencia-caixa">
+            <div class="experiencia-card">
+                <div class="experiencia-nome-empresa">Empresa: VIBI SERVICOS DE LOGISTICA ADMINISTRAÇÃO E TRANSPORTES LTDA </div>
+                <div class="experiencia-cargo">Cargo: Auxiliar Administrativo</div>
+                <div class="experiencia-tempo">Periodo: 11/2020 - 05/2021</div>
+                <div class="experiencia-atividade">
+                    <ul class="lista-atividade">
+                        <li class="lista-atividade-item">Emissão de notas fiscais.</li>
+                        <li class="lista-atividade-item">Cadastro de pedidos.</li>
+                        <li class="lista-atividade-item">Atendimento ao cliente.</li>
+                        <li class="lista-atividade-item">Auxiliar na descarga de motoristas.</li>
+                        <li class="lista-atividade-item">Contribuição no suporte às rotinas administrativas, prestando auxílio em diferentes atividades conforme solicitado.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="contato">
+        <h2 class="contatos-titulo">Entre em Contato</h2>
+        <form id="formulario" class="formulario-contato" onsubmit="mandarMensagem(event)">
+            <div class="grupo-form">
+                <input placeholder="Nome" class="campo-form" id="nome">
+            </div>
+            <div class="grupo-form">
+                <textarea class="campo-form" placeholder="Digite a sua Mensagem" rows="6" id="mensagem"></textarea>
+            </div>
+
+            <button type="submit" class="botao-form">Enviar WhatsApp</button>
+        </form>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
