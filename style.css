@@ -335,3 +335,92 @@ h1{
     border: 1px solid var(--escuro);
     transform: translateY(-5px) scale(1.05);
 }
+.menu-btn{
+    display: none;
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    width: 40px;
+    height: 30px;
+    cursor: pointer;
+    z-index: 150;
+    background: none;
+    border: none;
+}
+.menu-btn-burger,
+.menu-btn-burger::before,
+.menu-btn-burger::after{
+    display: block;
+    background-color: var(--claro);
+    height: 4px;
+    width: 100%;
+    border-radius: 2px;
+    position: relative;
+    transition: all 0.3s ease-in-out;
+}
+
+.menu-btn-burger::before,
+.menu-btn-burger::after{
+    content: '';
+    position: absolute;
+    left: 0;
+}
+.menu-btn-burger::before{
+    top: -10px;
+}
+.menu-btn-burger::after{
+    top: 10px;
+}
+
+.menu-btn.active .menu-btn-burger{
+    background-color: transparent;
+}
+.menu-btn.active .menu-btn-burger::before{
+    transform: rotate(45deg);
+    top: 0;
+}
+.menu-btn.active .menu-btn-burger::after{
+    transform: rotate(-45deg);
+    top: 0;
+}
+
+@media (max-width: 630px){
+    .menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 250px;
+        background-color: rgba(15, 23, 42, 0.95);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        transition: right 0.3s ease-in-out;
+    }
+
+    .menu.show{
+        right: 0;
+    }
+    .menu-btn{
+        display: block;
+    }
+    .nome-perfil{
+        font-size: 22px;
+    }
+    .cabecalho-sub-titulo{
+        font-size: 25px;
+    }
+    .experiencia-nome-empresa,
+    .experiencia-cargo,
+    .experiencia-tempo{
+        font-size: 15px;
+    }
+    .sobre-titulo,
+    .projetos-titulo,
+    .skills-titulo,
+    .experiencia-titulo,
+    .contatos-titulo{
+        font-size: 30px;
+    }
+}

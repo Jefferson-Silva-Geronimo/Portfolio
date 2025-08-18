@@ -1,6 +1,8 @@
 const campoNome = document.getElementById("nome");
 const campoMensagem = document.getElementById("mensagem");
 const telefone = "5511976509342";
+const menuBtn = document.getElementById("menu-btn");
+const menu = document.querySelector('.menu')
 
 function mandarMensagem(event){
     event.preventDefault();
@@ -11,11 +13,16 @@ function mandarMensagem(event){
     const url = `https://wa.me/${telefone}/?text=${msgFormatada}`;
     
     window.open(url, '_blank');
-    limpaCampos()
+    limpaCampos();
 }
 
 function limpaCampos(){
     campoNome.value = "";
     campoMensagem.value = "";
 }
+
+menuBtn.addEventListener("click", () => {
+    menu.classList.toggle('show');
+    menuBtn.classList.toggle('active');
+});
 
