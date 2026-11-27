@@ -2,344 +2,723 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jefferson Silva Geronimo | Backend, Dados e Automação</title>
-  <meta name="description" content="Portfólio de Jefferson Silva Geronimo, desenvolvedor com foco em backend Java, dados e automação com Python.">
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jefferson Silva Geronimo | Desenvolvedor Back-end Java</title>
+  <meta name="description" content="Portfólio de Jefferson Silva Geronimo, desenvolvedor back-end Java e Spring Boot: APIs REST, microsserviços, testes automatizados, Docker e CI/CD.">
+  <meta name="author" content="Jefferson Silva Geronimo">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#faf7f5" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://jefferson-silva-geronimo.github.io/Portfolio/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Jefferson Silva Geronimo | Desenvolvedor Back-end Java">
+  <meta property="og:description" content="APIs REST, microsserviços e qualidade de software com Java, Spring Boot, Docker e testes automatizados.">
+  <meta property="og:url" content="https://jefferson-silva-geronimo.github.io/Portfolio/">
+  <meta property="og:image" content="https://jefferson-silva-geronimo.github.io/Portfolio/assets/img/profile.jpeg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Aplica tema, idioma e preferências antes da pintura para evitar "flash" -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      try {
+        var p = JSON.parse(localStorage.getItem("jsg-prefs") || "{}");
+        if (p.theme === "light" || p.theme === "dark") d.setAttribute("data-theme", p.theme);
+        if (p.textSize) d.setAttribute("data-text-size", p.textSize);
+        if (p.reduceMotion) d.setAttribute("data-reduce-motion", "true");
+        if (p.underlineLinks) d.setAttribute("data-underline-links", "true");
+        var q = /[?&]lang=(en|pt)(?:&|$)/.exec(location.search);
+        if ((q ? q[1] : p.lang) === "en") d.setAttribute("lang", "en");
+      } catch (e) {}
+      d.classList.add("js");
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Jefferson Silva Geronimo",
+    "jobTitle": "Desenvolvedor Back-end Java",
+    "url": "https://jefferson-silva-geronimo.github.io/Portfolio/",
+    "image": "https://jefferson-silva-geronimo.github.io/Portfolio/assets/img/profile.jpeg",
+    "address": { "@type": "PostalAddress", "addressLocality": "São Paulo", "addressRegion": "SP", "addressCountry": "BR" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Senac-SP" },
+    "knowsAbout": ["Java", "Spring Boot", "APIs REST", "Microsserviços", "PostgreSQL", "Docker", "TDD", "Python"],
+    "sameAs": [
+      "https://github.com/Jefferson-Silva-Geronimo",
+      "https://www.linkedin.com/in/jefferson-silva-geronimo-912229265"
+    ]
+  }
+  </script>
 </head>
 
 <body>
-  <div class="page-border"></div>
+  <!-- Ícones reutilizáveis -->
+  <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+    <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></g></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-a11y" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.8"/><path d="M4 8.5c2.6.9 5.3 1.3 8 1.3s5.4-.4 8-1.3M12 9.8V15m0 0-3.5 6.5M12 15l3.5 6.5"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></g></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></g></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></g></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></g></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.2 13 7 22l5-3 5 3-1.2-9"/></g></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></g></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></g></symbol>
+  </svg>
 
-  <header class="site-header">
-    <a href="#" class="brand">JSG</a>
+  <a class="skip-link" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
 
-    <nav class="nav-menu">
-      <a href="#about">Sobre</a>
-      <a href="#skills">Habilidades</a>
-      <a href="#experience">Experiência</a>
-      <a href="#projects">Projetos</a>
-      <a href="#contact">Contato</a>
-    </nav>
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Jefferson Silva Geronimo, voltar ao início" data-i18n-attr="aria-label:brand.label">
+        <span class="brand-mark" aria-hidden="true">JSG</span>
+        <span class="brand-text">Jefferson<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegação principal" data-i18n-attr="aria-label:nav.label">
+        <ul class="nav-list">
+          <li><a href="#sobre" data-i18n="nav.about">Sobre</a></li>
+          <li><a href="#projetos" data-i18n="nav.projects">Projetos</a></li>
+          <li><a href="#experiencia" data-i18n="nav.experience">Experiência</a></li>
+          <li><a href="#competencias" data-i18n="nav.skills">Competências</a></li>
+          <li><a href="#formacao" data-i18n="nav.education">Formação</a></li>
+          <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn lang-btn" id="lang-toggle" aria-label="Switch to English" data-i18n-attr="aria-label:lang.switch">
+          <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+          <span class="lang-code" aria-hidden="true" data-i18n="lang.code">EN</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Ativar tema claro">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+
+        <div class="a11y">
+          <button type="button" class="icon-btn" id="a11y-toggle" aria-expanded="false" aria-controls="a11y-panel" aria-label="Opções de acessibilidade" data-i18n-attr="aria-label:a11y.open">
+            <svg class="icon" aria-hidden="true"><use href="#i-a11y"/></svg>
+          </button>
+
+          <div class="a11y-panel" id="a11y-panel" role="group" aria-labelledby="a11y-title" hidden>
+            <p class="a11y-title" id="a11y-title" data-i18n="a11y.title">Acessibilidade</p>
+
+            <fieldset class="a11y-group">
+              <legend data-i18n="a11y.textSize">Tamanho do texto</legend>
+              <div class="segmented" role="radiogroup" aria-label="Tamanho do texto" data-i18n-attr="aria-label:a11y.textSize">
+                <button type="button" role="radio" data-text-size="normal" aria-checked="true">A</button>
+                <button type="button" role="radio" data-text-size="large" aria-checked="false" class="seg-lg">A</button>
+                <button type="button" role="radio" data-text-size="xlarge" aria-checked="false" class="seg-xl">A</button>
+              </div>
+            </fieldset>
+
+            <label class="switch">
+              <input type="checkbox" id="pref-motion">
+              <span class="switch-track" aria-hidden="true"></span>
+              <span data-i18n="a11y.motion">Reduzir animações</span>
+            </label>
+
+            <label class="switch">
+              <input type="checkbox" id="pref-links">
+              <span class="switch-track" aria-hidden="true"></span>
+              <span data-i18n="a11y.links">Sublinhar links</span>
+            </label>
+
+            <button type="button" class="link-btn" id="pref-reset" data-i18n="a11y.reset">Restaurar padrões</button>
+          </div>
+        </div>
+
+        <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+          <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-grid">
-        <div class="hero-content">
-          <span class="eyebrow">Backend · Dados · Automação</span>
-
-          <h1>Jefferson Silva Geronimo</h1>
-
-          <p class="hero-subtitle">
-            Desenvolvedor com foco em APIs REST, análise de dados e automação de processos.
+  <main id="conteudo" tabindex="-1">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.status">Disponível para Back-end Júnior e Estágio Java</span>
           </p>
 
-          <p class="hero-description">
-            Trabalho com Java, Spring Boot, SQL e Python para criar soluções bem estruturadas, automatizar tarefas e transformar dados em informações úteis para tomada de decisão.
+          <h1 id="hero-title" class="hero-title">
+            <span class="hero-hello" data-i18n="hero.hello">Olá, eu sou</span>
+            Jefferson Silva Geronimo
+          </h1>
+
+          <p class="hero-role">
+            <span data-i18n="hero.role">Desenvolvedor Back-end</span>
+            <span class="role-stack">Java · Spring Boot · APIs REST</span>
+          </p>
+
+          <p class="hero-lead" data-i18n="hero.lead">
+            Construo APIs e sistemas back-end confiáveis, com testes automatizados, integração contínua e qualidade tratada como parte do código, não como etapa final.
           </p>
 
           <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">Ver projetos</a>
-            <a href="assets/curriculo-jefferson-silva.pdf" download class="btn btn-secondary">Baixar currículo</a>
-            <a href="mailto:jefferson.sg2703@gmail.com?subject=Contato pelo portfólio&body=Olá Jefferson, vi seu portfólio e gostaria de conversar." class="btn btn-secondary">Entrar em contato</a>
-          </div>
-        </div>
-
-        <div class="hero-card">
-          <div class="profile-frame">
-            <img src="assets/profile.jpeg" alt="Foto de perfil de Jefferson Silva Geronimo">
-          </div>
-
-          <div class="status-card">
-            <span class="status-dot"></span>
-            <p>Aberto a oportunidades em tecnologia</p>
-          </div>
-
-          <div class="attribute-list">
-            <div>
-              <span>Classe</span>
-              <strong>Backend & Dados</strong>
-            </div>
-
-            <div>
-              <span>Stack principal</span>
-              <strong>Java · Python · SQL</strong>
-            </div>
-
-            <div>
-              <span>Foco</span>
-              <strong>Soluções reais</strong>
+            <a href="#projetos" class="btn btn-primary">
+              <span data-i18n="hero.ctaProjects">Ver projetos</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <div class="cv-group" role="group" aria-labelledby="cv-hero">
+              <span class="cv-label" id="cv-hero">
+                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                <span data-i18n="cv.download">Baixar currículo</span>
+              </span>
+              <span class="cv-options">
+                <a class="cv-opt" href="assets/curriculo-jefferson-silva.pdf" download="Curriculo-Jefferson-Silva-Geronimo.pdf" hreflang="pt-BR" type="application/pdf">PT-BR<span class="sr-only" data-i18n="cv.pt">, em português (PDF)</span></a>
+                <a class="cv-opt" href="assets/resume-jefferson-silva-en.pdf" download="Resume-Jefferson-Silva-Geronimo-EN.pdf" hreflang="en" type="application/pdf">EN<span class="sr-only" data-i18n="cv.en">, em inglês (PDF)</span></a>
+              </span>
             </div>
           </div>
+
+          <ul class="hero-social" aria-label="Perfis profissionais" data-i18n-attr="aria-label:hero.profiles">
+            <li>
+              <a href="https://github.com/Jefferson-Silva-Geronimo" target="_blank" rel="noopener noreferrer" class="social-link">
+                <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+                <span>GitHub</span>
+                <span class="sr-only" data-i18n="newTab">(abre em nova aba)</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/jefferson-silva-geronimo-912229265" target="_blank" rel="noopener noreferrer" class="social-link">
+                <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+                <span>LinkedIn</span>
+                <span class="sr-only" data-i18n="newTab">(abre em nova aba)</span>
+              </a>
+            </li>
+            <li class="hero-location">
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+              <span>São Paulo, SP</span>
+            </li>
+          </ul>
         </div>
-      </div>
-    </section>
 
-    <section id="about" class="section about-section">
-      <div class="section-header">
-        <span>01</span>
-        <h2>Sobre mim</h2>
-      </div>
-
-      <div class="about-card">
-        <p>
-          Sou desenvolvedor com foco no desenvolvimento de APIs REST utilizando Java e Spring Boot, integração com bancos relacionais e uso do Postman para testes de requisições HTTP. Também possuo experiência com conceitos de arquitetura de microsserviços, incluindo comunicação entre serviços e descoberta de serviços.
-        </p>
-
-        <p>
-          Paralelamente, trabalho com Python aplicado à análise de dados, realizando exploração, tratamento e visualização de informações para identificar padrões, comportamentos relevantes e oportunidades de melhoria. Utilizo bibliotecas como Pandas, NumPy, Matplotlib e Seaborn para manipulação, análise e visualização de dados.
-        </p>
-
-        <p>
-          Tenho base em front-end, com conhecimentos em Angular, HTML, CSS e JavaScript, o que me permite compreender o fluxo completo da aplicação e colaborar de forma mais eficiente na integração entre front-end, back-end e dados.
-        </p>
-
-        <p>
-          Tenho perfil analítico e organizado, valorizo o trabalho em equipe e o aprendizado constante. Busco participar de projetos com desafios reais, nos quais possa aplicar meus conhecimentos, evoluir profissionalmente e contribuir com soluções eficientes e bem estruturadas.
-        </p>
-      </div>
-    </section>
-
-    <section id="skills" class="section">
-      <div class="section-header">
-        <span>02</span>
-        <h2>Habilidades</h2>
-      </div>
-
-      <div class="skills-grid">
-        <article class="skill-panel">
-          <h3>Backend</h3>
-          <div class="skill-tags">
-            <span>Java</span>
-            <span>Spring Boot</span>
-            <span>APIs REST</span>
-            <span>Spring Data JPA</span>
-            <span>MySQL</span>
-            <span>SQL</span>
-            <span>Postman</span>
+        <div class="hero-visual">
+          <div class="portrait">
+            <div class="portrait-ring" aria-hidden="true"></div>
+            <img src="assets/img/profile.jpeg" width="720" height="720" alt="Foto de Jefferson Silva Geronimo, sorrindo, de óculos e camiseta escura" data-i18n-attr="alt:hero.photoAlt">
           </div>
-        </article>
 
-        <article class="skill-panel">
-          <h3>Dados e Automação</h3>
-          <div class="skill-tags">
-            <span>Python</span>
-            <span>Pandas</span>
-            <span>NumPy</span>
-            <span>Matplotlib</span>
-            <span>Seaborn</span>
-            <span>Excel</span>
-            <span>Power BI</span>
-          </div>
-        </article>
-
-        <article class="skill-panel">
-          <h3>Arquitetura e Integração</h3>
-          <div class="skill-tags">
-            <span>Microsserviços</span>
-            <span>OpenFeign</span>
-            <span>Eureka</span>
-            <span>HTTP</span>
-            <span>JSON</span>
-            <span>Git</span>
-            <span>GitHub</span>
-          </div>
-        </article>
-
-        <article class="skill-panel">
-          <h3>Front-end</h3>
-          <div class="skill-tags">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>JavaScript</span>
-            <span>Angular</span>
-            <span>Responsividade</span>
-            <span>UI básica</span>
-          </div>
-        </article>
+          <figure class="terminal" aria-label="Exemplo de saída de build com testes aprovados" data-i18n-attr="aria-label:hero.terminalLabel">
+            <div class="terminal-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <code>organizacao-recursos</code>
+            </div>
+            <pre class="terminal-body" aria-hidden="true"><code><span class="t-prompt">$</span> ./mvnw verify
+<span class="t-muted">[INFO]</span> Tests run: <span class="t-ok">665</span>, Failures: <span class="t-ok">0</span>
+<span class="t-muted">[INFO]</span> JaCoCo line coverage: <span class="t-ok">97%</span>
+<span class="t-muted">[INFO]</span> Quality Gate: <span class="t-ok">PASSED</span>
+<span class="t-success">BUILD SUCCESS</span><span class="t-cursor"></span></code></pre>
+          </figure>
+        </div>
       </div>
 
-      <div class="certificates">
-        <h3>Certificados e cursos</h3>
-        <div id="certificates-list" class="certificates-list"></div>
+      <div class="container">
+        <dl class="metrics" aria-label="Números do projeto principal" data-i18n-attr="aria-label:metrics.label">
+          <div class="metric">
+            <dt data-i18n="metrics.tests">testes automatizados</dt>
+            <dd><span class="metric-value" data-count="1500" data-suffix="+">1.500+</span></dd>
+          </div>
+          <div class="metric">
+            <dt data-i18n="metrics.coverage">de cobertura de código</dt>
+            <dd><span class="metric-value" data-count="97" data-suffix="%">97%</span></dd>
+          </div>
+          <div class="metric">
+            <dt data-i18n="metrics.bugs">bugs e vulnerabilidades no SonarCloud</dt>
+            <dd><span class="metric-value">0</span></dd>
+          </div>
+          <div class="metric">
+            <dt data-i18n="metrics.projects">projetos completos publicados</dt>
+            <dd><span class="metric-value" data-count="5">5</span></dd>
+          </div>
+        </dl>
       </div>
     </section>
 
-    <section id="experience" class="section">
-    <div class="section-header">
-        <span>03</span>
-        <h2>Experiência</h2>
-    </div>
+    <!-- ============ SOBRE ============ -->
+    <section class="section" id="sobre" aria-labelledby="sobre-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span class="kicker-num">01</span> <span data-i18n="about.kicker">Sobre mim</span></p>
+          <h2 id="sobre-title" class="section-title" data-i18n="about.title">Back-end com mentalidade de qualidade</h2>
+        </header>
 
-    <article class="experience-card">
-        <div class="experience-top">
-        <div>
-            <h3>Vivo (Telefônica Brasil)</h3>
-            <p>Área Comercial B2B</p>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p data-i18n-html="about.p1">Sou desenvolvedor back-end em formação em <strong>Análise e Desenvolvimento de Sistemas no Senac-SP</strong>, com foco em <strong>Java e Spring Boot</strong>: APIs REST, microsserviços, Spring Security com JWT, JPA/Hibernate e bancos PostgreSQL e MySQL.</p>
+            <p data-i18n-html="about.p2">Nos meus projetos, aplico <strong>TDD e BDD</strong> desde o início. No mais completo deles, cheguei a mais de 1.500 testes automatizados, 97% de cobertura de código e pipeline de CI com GitHub Actions e Docker, com documentação de qualidade (plano de testes, matriz de rastreabilidade e ADRs).</p>
+            <p data-i18n-html="about.p3">Hoje, na <strong>Vivo (Telefônica Brasil)</strong>, desenvolvo automações em Python e ferramentas internas para tratar e analisar bases comerciais, reduzindo trabalho manual da equipe. Busco uma oportunidade como <strong>Desenvolvedor Back-end Júnior</strong> ou <strong>Estágio em Desenvolvimento Java</strong>.</p>
+          </div>
+
+          <aside class="facts reveal" aria-label="Resumo rápido" data-i18n-attr="aria-label:about.factsLabel">
+            <ul class="facts-list">
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>
+                <div><span class="fact-label" data-i18n="about.goalLabel">Objetivo</span><span class="fact-value" data-i18n="about.goal">Back-end Júnior ou Estágio Java</span></div>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg>
+                <div><span class="fact-label" data-i18n="about.nowLabel">Atualmente</span><span class="fact-value">Vivo (Telefônica Brasil)</span></div>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg>
+                <div><span class="fact-label" data-i18n="about.eduLabel">Formação</span><span class="fact-value" data-i18n="about.edu">ADS · Senac-SP · 2025–2027</span></div>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+                <div><span class="fact-label" data-i18n="about.langLabel">Idiomas</span><span class="fact-value" data-i18n="about.langs">Português nativo · Inglês B2</span></div>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+                <div><span class="fact-label" data-i18n="about.locLabel">Localização</span><span class="fact-value">São Paulo, SP</span></div>
+              </li>
+            </ul>
+          </aside>
         </div>
 
-        <span>10/04/2026 – Atual</span>
-        </div>
-
-        <div class="experience-body">
-        <p>
-            Atuação na área comercial B2B com foco no apoio a processos administrativos, organização de informações e suporte à equipe por meio de dados.
-        </p>
-
-        <p>
-            Responsável pela atualização e tratamento de bases, criação de tabelas dinâmicas, gráficos, apresentações e extração de informações para apoio às rotinas da área.
-        </p>
-
-        <p>
-            Desenvolvimento de automações em Python por iniciativa própria, buscando reduzir tarefas manuais, aumentar a eficiência operacional e aplicar conhecimentos técnicos em problemas reais do ambiente corporativo.
-        </p>
-        </div>
-    </article>
-
-    <article class="experience-card">
-        <div class="experience-top">
-        <div>
-            <h3>RS Distribuidora</h3>
-            <p>Auxiliar Administrativo</p>
-        </div>
-
-        <span>Nov/2020 – Mai/2021</span>
-        </div>
-
-        <div class="experience-body">
-        <p>
-            Atuação em rotinas administrativas, com foco no suporte operacional aos processos de pedidos, notas fiscais e atendimento.
-        </p>
-
-        <p>
-            Responsável pela emissão de notas fiscais para preparação de cargas, criação de pedidos para separação de mercadorias e apoio às demandas internas da operação.
-        </p>
-
-        <p>
-            Atendimento a clientes e representantes, contribuindo para a organização das atividades administrativas e suporte ao fluxo operacional da empresa.
-        </p>
-        </div>
-    </article>
-    </section>
-
-    <section id="projects" class="section projects-section">
-      <div class="section-header">
-        <span>04</span>
-        <h2>Projetos</h2>
-      </div>
-
-      <div class="projects-intro">
-        <p>
-          Projetos selecionados para demonstrar conhecimentos em backend, análise de dados, automação, APIs e arquitetura de sistemas.
-        </p>
-      </div>
-
-      <div class="projects-block">
-        <div class="block-title">
-          <span>Missões principais</span>
-        </div>
-
-        <div id="projects-main" class="projects-grid main-grid"></div>
-      </div>
-
-      <div class="projects-block">
-        <div class="block-title">
-          <span>Missões secundárias</span>
-        </div>
-
-        <div id="projects-secondary" class="projects-grid secondary-grid"></div>
+        <ul class="principles" aria-label="Como eu trabalho" data-i18n-attr="aria-label:principles.label">
+          <li class="principle reveal">
+            <span class="principle-icon" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
+            <h3 data-i18n="principles.q.title">Qualidade desde o início</h3>
+            <p data-i18n="principles.q.text">TDD e BDD guiando o código, com testes de unidade, integração (Testcontainers) e ponta a ponta (Playwright).</p>
+          </li>
+          <li class="principle reveal">
+            <span class="principle-icon" aria-hidden="true"><svg class="icon"><use href="#i-layers"/></svg></span>
+            <h3 data-i18n="principles.a.title">Arquitetura clara</h3>
+            <p data-i18n="principles.a.text">APIs em camadas, contrato OpenAPI, decisões registradas em ADRs e visão do sistema no modelo C4.</p>
+          </li>
+          <li class="principle reveal">
+            <span class="principle-icon" aria-hidden="true"><svg class="icon"><use href="#i-rocket"/></svg></span>
+            <h3 data-i18n="principles.d.title">Entrega contínua</h3>
+            <p data-i18n="principles.d.text">Docker, pipelines no GitHub Actions, análise no SonarCloud e Conventional Commits para um histórico legível.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <section id="contact" class="section contact-section">
-      <div class="contact-card">
-        <span class="eyebrow">Contato</span>
+    <!-- ============ PROJETOS ============ -->
+    <section class="section section-alt" id="projetos" aria-labelledby="projetos-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span class="kicker-num">02</span> <span data-i18n="projects.kicker">Projetos</span></p>
+          <h2 id="projetos-title" class="section-title" data-i18n="projects.title">O que eu já construí</h2>
+          <p class="section-sub" data-i18n="projects.sub">Do sistema full stack com mais de 1.500 testes às automações de dados usadas no dia a dia. Clique em um projeto para ver os detalhes.</p>
+        </header>
 
-        <h2>Vamos conversar?</h2>
+        <div id="featured-project" class="featured-slot"></div>
 
-        <p>
-          Estou aberto a oportunidades, conexões profissionais e projetos que envolvam backend, dados, automação ou soluções tecnológicas aplicadas a problemas reais.
-        </p>
+        <div class="filters reveal" role="group" aria-label="Filtrar projetos por área" data-i18n-attr="aria-label:projects.filterLabel">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" data-i18n="projects.filter.all">Todos</button>
+          <button type="button" class="filter-btn" data-filter="backend" aria-pressed="false" data-i18n="projects.filter.backend">Back-end</button>
+          <button type="button" class="filter-btn" data-filter="fullstack" aria-pressed="false" data-i18n="projects.filter.fullstack">Full Stack</button>
+          <button type="button" class="filter-btn" data-filter="data" aria-pressed="false" data-i18n="projects.filter.data">Dados e Automação</button>
+        </div>
+        <p class="sr-only" id="filter-status" role="status" aria-live="polite"></p>
 
-        <div class="contact-actions">
-          <a
-            href="mailto:jefferson.sg2703@gmail.com?subject=Contato pelo portfólio&body=Olá Jefferson, vi seu portfólio e gostaria de conversar."
-            class="btn btn-primary"
-          >
-            Enviar e-mail
-          </a>
+        <ul class="projects-grid" id="projects-grid" aria-label="Lista de projetos" data-i18n-attr="aria-label:projects.listLabel"></ul>
 
-          <a
-            href="assets/curriculo-jefferson-silva.pdf"
-            download
-            class="btn btn-secondary"
-          >
-            Baixar currículo
-          </a>
+        <noscript>
+          <ul class="noscript-list">
+            <li><a href="https://github.com/Jefferson-Silva-Geronimo/Projeto-QA-Organizador-de-Recursos-Jefferson">Organização de Recursos: Sistema de Reservas Full Stack</a></li>
+            <li><a href="https://github.com/Jefferson-Silva-Geronimo/SistemaDePagamentosMS">Microsserviços de Pedidos e Pagamentos</a></li>
+            <li><a href="https://github.com/Jefferson-Silva-Geronimo/Projeto-PI-4-Semestre-Jefferson">AutoManager: Sistema de Vendas de Veículos</a></li>
+            <li><a href="https://github.com/Jefferson-Silva-Geronimo/automacao-relatorio-vendas-python">Automação de Relatórios de Vendas</a></li>
+            <li><a href="https://github.com/Jefferson-Silva-Geronimo/superstore-sales-analysis">Superstore Sales Analysis</a></li>
+          </ul>
+        </noscript>
 
-          <a
-            href="https://github.com/Jefferson-Silva-Geronimo"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-secondary"
-          >
-            GitHub
-          </a>
+        <div class="extras reveal">
+          <h3 class="extras-title" data-i18n="projects.extrasTitle">Outros projetos de estudo</h3>
+          <ul class="extras-list" id="extras-list"></ul>
+        </div>
+      </div>
+    </section>
 
-          <a
-            href="https://br.linkedin.com/in/jefferson-silva-geronimo-912229265"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-secondary"
-          >
-            LinkedIn
-          </a>
+    <!-- ============ EXPERIÊNCIA ============ -->
+    <section class="section" id="experiencia" aria-labelledby="experiencia-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span class="kicker-num">03</span> <span data-i18n="exp.kicker">Experiência</span></p>
+          <h2 id="experiencia-title" class="section-title" data-i18n="exp.title">Trajetória profissional</h2>
+        </header>
+
+        <ol class="timeline">
+          <li class="timeline-item reveal">
+            <div class="timeline-marker is-current" aria-hidden="true"></div>
+            <article class="timeline-card">
+              <header class="timeline-head">
+                <div>
+                  <h3>Vivo (Telefônica Brasil)</h3>
+                  <p class="timeline-role" data-i18n="exp.vivo.role">Área Comercial B2B</p>
+                </div>
+                <p class="timeline-date">
+                  <span class="badge badge-live" data-i18n="exp.current">Atual</span>
+                  <time datetime="2026-04" data-i18n="exp.vivo.date">Abr/2026 – Atual</time>
+                </p>
+              </header>
+              <ul class="timeline-list">
+                <li data-i18n-html="exp.vivo.1">Desenvolvi, por iniciativa própria, <strong>automações em Python (Pandas)</strong> para tratamento, consolidação e geração de relatórios a partir de bases comerciais, reduzindo tarefas manuais e repetitivas da equipe.</li>
+                <li data-i18n-html="exp.vivo.2">Criei uma <strong>aplicação interna</strong> para consolidar e analisar bases comerciais (ofertas, oportunidades, vendas e visitas), validada com dados reais da operação.</li>
+                <li data-i18n="exp.vivo.3">Atualizo, trato e analiso bases de dados; crio tabelas dinâmicas, gráficos e apresentações que apoiam a tomada de decisão da área.</li>
+                <li data-i18n="exp.vivo.4">Apoio a equipe comercial em processos administrativos e na extração de informações para as rotinas operacionais.</li>
+              </ul>
+              <ul class="chips" aria-label="Ferramentas usadas" data-i18n-attr="aria-label:exp.tools">
+                <li class="chip">Python</li><li class="chip">Pandas</li><li class="chip">Excel</li><li class="chip">Power BI</li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <article class="timeline-card">
+              <header class="timeline-head">
+                <div>
+                  <h3>RS Distribuidora</h3>
+                  <p class="timeline-role" data-i18n="exp.rs.role">Auxiliar Administrativo</p>
+                </div>
+                <p class="timeline-date">
+                  <time datetime="2020-11" data-i18n="exp.rs.date">Nov/2020 – Mai/2021</time>
+                </p>
+              </header>
+              <ul class="timeline-list">
+                <li data-i18n="exp.rs.1">Emissão de notas fiscais e criação de pedidos para separação de mercadorias e preparação de cargas, garantindo a continuidade do fluxo operacional.</li>
+                <li data-i18n="exp.rs.2">Atendimento a clientes e representantes e suporte às demandas internas da operação.</li>
+              </ul>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ COMPETÊNCIAS ============ -->
+    <section class="section section-alt" id="competencias" aria-labelledby="competencias-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span class="kicker-num">04</span> <span data-i18n="skills.kicker">Competências</span></p>
+          <h2 id="competencias-title" class="section-title" data-i18n="skills.title">Stack e ferramentas</h2>
+          <p class="section-sub">
+            <span data-i18n="skills.sub">Tecnologias que uso nos projetos.</span>
+            <span class="legend"><span class="chip chip-core chip-sm" aria-hidden="true">Java</span> <span data-i18n="skills.legend">= foco principal</span></span>
+          </p>
+        </header>
+
+        <div class="skills-grid">
+          <article class="skill-card skill-card--wide reveal">
+            <h3 data-i18n="skills.backend">Back-end</h3>
+            <ul class="chips">
+              <li class="chip chip-core">Java 21</li><li class="chip chip-core">Spring Boot 3</li><li class="chip chip-core">APIs REST</li><li class="chip chip-core">Spring Security</li><li class="chip">JWT</li><li class="chip chip-core">Spring Data JPA</li><li class="chip">Hibernate</li><li class="chip">OpenAPI</li><li class="chip">Maven</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <h3 data-i18n="skills.micro">Microsserviços</h3>
+            <ul class="chips">
+              <li class="chip chip-core">Spring Cloud</li><li class="chip">Eureka</li><li class="chip">API Gateway</li><li class="chip">OpenFeign</li><li class="chip">Resilience4j</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <h3 data-i18n="skills.db">Banco de dados</h3>
+            <ul class="chips">
+              <li class="chip chip-core">PostgreSQL</li><li class="chip chip-core">MySQL</li><li class="chip">Oracle PL/SQL</li><li class="chip">Flyway</li><li class="chip" data-i18n="skills.modeling">Modelagem de dados</li>
+            </ul>
+          </article>
+          <article class="skill-card skill-card--wide reveal">
+            <h3 data-i18n="skills.qa">Testes e qualidade</h3>
+            <ul class="chips">
+              <li class="chip chip-core">JUnit</li><li class="chip">MockMvc</li><li class="chip chip-core">Testcontainers</li><li class="chip">Cucumber (BDD)</li><li class="chip chip-core">TDD</li><li class="chip">Playwright</li><li class="chip">Vitest</li><li class="chip">JMeter</li><li class="chip">JaCoCo</li><li class="chip">SonarCloud</li><li class="chip">Postman</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <h3>DevOps</h3>
+            <ul class="chips">
+              <li class="chip chip-core">Docker</li><li class="chip">Docker Compose</li><li class="chip chip-core">GitHub Actions</li><li class="chip">Git</li><li class="chip">GitHub</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <h3 data-i18n="skills.langs">Linguagens</h3>
+            <ul class="chips">
+              <li class="chip chip-core">Java</li><li class="chip">Python</li><li class="chip chip-core">SQL</li><li class="chip">TypeScript</li><li class="chip">JavaScript</li><li class="chip">HTML</li><li class="chip">CSS</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <h3 data-i18n="skills.data">Dados e automação</h3>
+            <ul class="chips">
+              <li class="chip">Pandas</li><li class="chip">NumPy</li><li class="chip">Matplotlib</li><li class="chip">Seaborn</li><li class="chip">Jupyter</li><li class="chip" data-i18n="skills.excel">Excel (tabelas dinâmicas)</li><li class="chip">Power BI</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <h3 data-i18n="skills.front">Front-end e mobile</h3>
+            <ul class="chips">
+              <li class="chip">React</li><li class="chip">Angular</li><li class="chip">Vite</li><li class="chip">React Native (Expo)</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <h3 data-i18n="skills.practices">Práticas</h3>
+            <ul class="chips">
+              <li class="chip">Scrum</li><li class="chip">Kanban</li><li class="chip">Conventional Commits</li><li class="chip">ADR</li><li class="chip" data-i18n="skills.c4">Modelo C4</li><li class="chip" data-i18n="skills.testPlan">Plano de testes</li><li class="chip" data-i18n="skills.rtm">Matriz de rastreabilidade</li><li class="chip">Figma</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FORMAÇÃO ============ -->
+    <section class="section" id="formacao" aria-labelledby="formacao-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span class="kicker-num">05</span> <span data-i18n="edu.kicker">Formação</span></p>
+          <h2 id="formacao-title" class="section-title" data-i18n="edu.title">Formação e certificações</h2>
+        </header>
+
+        <div class="edu-grid">
+          <article class="edu-card reveal">
+            <span class="edu-icon" aria-hidden="true"><svg class="icon"><use href="#i-cap"/></svg></span>
+            <p class="edu-meta" data-i18n="edu.degreeType">Graduação tecnológica</p>
+            <h3 data-i18n="edu.degree">Análise e Desenvolvimento de Sistemas</h3>
+            <p class="edu-school">Senac-SP</p>
+            <p class="edu-date" data-i18n="edu.date">Fev/2025 – Jul/2027 (previsão)</p>
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progresso do curso" data-i18n-attr="aria-label:edu.progress" id="course-progress">
+              <span class="progress-bar"></span>
+            </div>
+            <p class="progress-label" id="course-progress-label"></p>
+            <p class="edu-desc" data-i18n="edu.desc">Programação orientada a objetos, banco de dados, engenharia e qualidade de software, desenvolvimento web e mobile e metodologias ágeis.</p>
+          </article>
+
+          <div class="certs reveal">
+            <h3 class="certs-title">
+              <svg class="icon" aria-hidden="true"><use href="#i-award"/></svg>
+              <span data-i18n="edu.certs">Certificações</span>
+            </h3>
+            <ul class="cert-list">
+              <li class="cert"><span class="cert-org">Oracle Academy</span><span class="cert-name">Database Foundations</span></li>
+              <li class="cert"><span class="cert-org">Oracle Academy</span><span class="cert-name">Database Design</span></li>
+              <li class="cert"><span class="cert-org">Oracle Academy</span><span class="cert-name">Database Programming with PL/SQL</span></li>
+              <li class="cert"><span class="cert-org">Cisco Networking Academy</span><span class="cert-name">Introduction to Cybersecurity</span></li>
+              <li class="cert"><span class="cert-org">Cisco Networking Academy</span><span class="cert-name">Computer Hardware Basics</span></li>
+              <li class="cert"><span class="cert-org">Udemy</span><span class="cert-name" data-i18n="edu.udemy">Suporte Técnico na Prática</span></li>
+            </ul>
+
+            <details class="more-courses">
+              <summary data-i18n="edu.moreCourses">Outros cursos complementares (10)</summary>
+              <ul class="course-list">
+                <li><span class="cert-org">Curso em Vídeo</span> Java POO</li>
+                <li><span class="cert-org">Curso em Vídeo</span> Python 3, Mundos 1, 2 e 3</li>
+                <li><span class="cert-org">Curso em Vídeo</span> JavaScript</li>
+                <li><span class="cert-org">Curso em Vídeo</span> <span data-i18n="edu.algorithms">Algoritmos</span></li>
+                <li><span class="cert-org">DevMedia</span> HTML, CSS e JavaScript</li>
+                <li><span class="cert-org">DevMedia</span> <span data-i18n="edu.programming">Programação</span></li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="section contact-section" id="contato" aria-labelledby="contato-title">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-intro">
+            <p class="kicker"><span class="kicker-num">06</span> <span data-i18n="contact.kicker">Contato</span></p>
+            <h2 id="contato-title" class="section-title" data-i18n="contact.title">Vamos conversar?</h2>
+            <p class="contact-lead" data-i18n="contact.lead">Estou disponível para vagas de Back-end Júnior e Estágio em Java. Se o meu perfil faz sentido para o seu time, me chame por qualquer um dos canais abaixo.</p>
+
+            <ul class="channels">
+              <li>
+                <a class="channel js-mail" href="#contato" data-mail>
+                  <span class="channel-icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"/></svg></span>
+                  <span class="channel-text">
+                    <span class="channel-label" data-i18n="contact.email">E-mail</span>
+                    <span class="channel-value js-mail-text">Enviar mensagem</span>
+                  </span>
+                </a>
+                <button type="button" class="icon-btn icon-btn-sm" id="copy-email" aria-label="Copiar e-mail" data-i18n-attr="aria-label:contact.copy" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                </button>
+              </li>
+              <li>
+                <a class="channel js-whats" href="#contato" target="_blank" rel="noopener noreferrer">
+                  <span class="channel-icon" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>
+                  <span class="channel-text">
+                    <span class="channel-label">WhatsApp</span>
+                    <span class="channel-value" data-i18n="contact.whatsHint">Conversar pelo WhatsApp</span>
+                  </span>
+                  <span class="sr-only" data-i18n="newTab">(abre em nova aba)</span>
+                </a>
+              </li>
+              <li>
+                <a class="channel" href="https://www.linkedin.com/in/jefferson-silva-geronimo-912229265" target="_blank" rel="noopener noreferrer">
+                  <span class="channel-icon" aria-hidden="true"><svg class="icon"><use href="#i-linkedin"/></svg></span>
+                  <span class="channel-text">
+                    <span class="channel-label">LinkedIn</span>
+                    <span class="channel-value">in/jefferson-silva-geronimo</span>
+                  </span>
+                  <span class="sr-only" data-i18n="newTab">(abre em nova aba)</span>
+                </a>
+              </li>
+              <li>
+                <a class="channel" href="https://github.com/Jefferson-Silva-Geronimo" target="_blank" rel="noopener noreferrer">
+                  <span class="channel-icon" aria-hidden="true"><svg class="icon"><use href="#i-github"/></svg></span>
+                  <span class="channel-text">
+                    <span class="channel-label">GitHub</span>
+                    <span class="channel-value">Jefferson-Silva-Geronimo</span>
+                  </span>
+                  <span class="sr-only" data-i18n="newTab">(abre em nova aba)</span>
+                </a>
+              </li>
+            </ul>
+
+            <div class="cv-group cv-group--block" role="group" aria-labelledby="cv-contact">
+              <span class="cv-label" id="cv-contact">
+                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                <span data-i18n="cv.download">Baixar currículo</span>
+              </span>
+              <span class="cv-options">
+                <a class="cv-opt" href="assets/curriculo-jefferson-silva.pdf" download="Curriculo-Jefferson-Silva-Geronimo.pdf" hreflang="pt-BR" type="application/pdf">PT-BR<span class="sr-only" data-i18n="cv.pt">, em português (PDF)</span></a>
+                <a class="cv-opt" href="assets/resume-jefferson-silva-en.pdf" download="Resume-Jefferson-Silva-Geronimo-EN.pdf" hreflang="en" type="application/pdf">EN<span class="sr-only" data-i18n="cv.en">, em inglês (PDF)</span></a>
+              </span>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate aria-labelledby="form-title">
+            <h3 id="form-title" class="form-title" data-i18n="form.title">Envie uma mensagem</h3>
+            <p class="form-note" id="form-note" data-i18n="form.note">O formulário abre seu aplicativo de e-mail com a mensagem pronta. Nenhum dado é armazenado neste site.</p>
+
+            <div class="field">
+              <label for="f-name"><span data-i18n="form.name">Nome</span> <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err" maxlength="80">
+              <p class="field-error" id="f-name-err" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="f-company"><span data-i18n="form.company">Empresa</span> <span class="optional" data-i18n="form.optional">(opcional)</span></label>
+              <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="80">
+            </div>
+
+            <div class="field">
+              <label for="f-subject"><span data-i18n="form.subject">Assunto</span> <span class="req" aria-hidden="true">*</span></label>
+              <select id="f-subject" name="subject" required aria-describedby="f-subject-err">
+                <option value="" data-i18n="form.choose">Selecione…</option>
+                <option value="job" data-i18n="form.opt.job">Oportunidade de emprego</option>
+                <option value="intern" data-i18n="form.opt.intern">Oportunidade de estágio</option>
+                <option value="project" data-i18n="form.opt.project">Projeto ou parceria</option>
+                <option value="other" data-i18n="form.opt.other">Outro assunto</option>
+              </select>
+              <p class="field-error" id="f-subject-err" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="f-message"><span data-i18n="form.message">Mensagem</span> <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="f-message" name="message" rows="5" required aria-describedby="f-message-err f-message-count" maxlength="1500"></textarea>
+              <div class="field-foot">
+                <p class="field-error" id="f-message-err" hidden></p>
+                <p class="field-count" id="f-message-count" aria-live="off">0/1500</p>
+              </div>
+            </div>
+
+            <p class="form-required"><span class="req" aria-hidden="true">*</span> <span data-i18n="form.required">Campos obrigatórios</span></p>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+              <span data-i18n="form.submit">Abrir no e-mail</span>
+            </button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <p>Jefferson Silva Geronimo</p>
-    <span>Backend · Dados · Automação</span>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-name">Jefferson Silva Geronimo</p>
+        <p class="footer-role" data-i18n="footer.role">Desenvolvedor Back-end · Java · Spring Boot</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://github.com/Jefferson-Silva-Geronimo" target="_blank" rel="noopener noreferrer" aria-label="GitHub (abre em nova aba)" data-i18n-attr="aria-label:footer.github"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/jefferson-silva-geronimo-912229265" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (abre em nova aba)" data-i18n-attr="aria-label:footer.linkedin"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+        <li><a href="#inicio" class="to-top" data-i18n="footer.top">Voltar ao topo ↑</a></li>
+      </ul>
+      <p class="footer-copy"><span>© <span id="year">2026</span> Jefferson Silva Geronimo.</span> <span data-i18n="footer.made">Feito à mão com HTML, CSS e JavaScript.</span></p>
+    </div>
   </footer>
 
-  <div id="project-modal" class="modal" aria-hidden="true">
-    <div class="modal-overlay" data-close-modal></div>
+  <!-- Modal de detalhes do projeto -->
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="pd-title">
+    <div class="pd-inner">
+      <button type="button" class="icon-btn pd-close" id="pd-close" aria-label="Fechar detalhes" data-i18n-attr="aria-label:dialog.close">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <div class="pd-cover" id="pd-cover" aria-hidden="true"></div>
+      <div class="pd-body">
+        <p class="pd-type" id="pd-type"></p>
+        <h2 class="pd-title" id="pd-title"></h2>
+        <p class="pd-desc" id="pd-desc"></p>
 
-    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button class="modal-close" type="button" data-close-modal>Fechar</button>
+        <dl class="pd-metrics" id="pd-metrics"></dl>
 
-      <div class="modal-image-wrapper">
-        <img id="modal-image" src="" alt="">
-      </div>
-
-      <div class="modal-content">
-        <span id="modal-category" class="modal-category"></span>
-        <h2 id="modal-title"></h2>
-        <p id="modal-description"></p>
-
-        <div class="modal-section">
-          <h3>Problema que resolve</h3>
-          <p id="modal-problem"></p>
+        <div class="pd-block">
+          <h3 data-i18n="dialog.problem">O problema</h3>
+          <p id="pd-problem"></p>
+        </div>
+        <div class="pd-block">
+          <h3 data-i18n="dialog.highlights">O que eu fiz</h3>
+          <ul class="check-list" id="pd-highlights"></ul>
+        </div>
+        <div class="pd-block">
+          <h3 data-i18n="dialog.stack">Tecnologias</h3>
+          <ul class="chips" id="pd-tech"></ul>
         </div>
 
-        <div class="modal-section">
-          <h3>Tecnologias</h3>
-          <div id="modal-techs" class="skill-tags"></div>
-        </div>
-
-        <div class="modal-section">
-          <h3>Destaques</h3>
-          <ul id="modal-highlights"></ul>
-        </div>
-
-        <a id="modal-github" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Ver no GitHub</a>
+        <div class="pd-actions" id="pd-actions"></div>
       </div>
     </div>
-  </div>
+  </dialog>
 
-  <script src="script.js"></script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/covers.js" defer></script>
+  <script src="js/preferences.js" defer></script>
+  <script src="js/projects.js" defer></script>
+  <script src="js/contact.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
