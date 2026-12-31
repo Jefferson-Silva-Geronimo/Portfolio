@@ -28,6 +28,10 @@
 
 /* O nome já está no topo da página: aqui ele só aparece ao rolar */
 .brand {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.15rem;
@@ -80,6 +84,12 @@
   height: 2px;
   background: var(--accent);
   transform: translateX(-50%);
+}
+
+@media (max-width: 1100px) {
+  :root[data-text-size="xlarge"] .nav-list a {
+    padding-inline: 0.5rem;
+  }
 }
 
 .header-actions {
@@ -848,7 +858,8 @@
     gap: 0.25rem;
   }
 
-  .nav-list a {
+  .nav-list a,
+  :root[data-text-size="xlarge"] .nav-list a {
     padding: 0.85rem 1rem;
     font-size: 1.05rem;
   }
@@ -881,6 +892,7 @@
 @media (max-width: 640px) {
   .cv-group {
     display: flex;
+    flex-wrap: wrap;
     width: 100%;
     justify-content: space-between;
   }
