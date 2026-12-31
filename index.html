@@ -89,13 +89,12 @@
     <symbol id="i-rocket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></g></symbol>
   </svg>
 
-  <a class="skip-link" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
+  <a class="skip-link" href="#projetos" data-i18n="skip">Pular para os projetos</a>
 
   <header class="site-header" id="topo">
     <div class="container header-inner">
-      <a href="#inicio" class="brand" aria-label="Jefferson Silva Geronimo, voltar ao início" data-i18n-attr="aria-label:brand.label">
-        <span class="brand-mark" aria-hidden="true">JSG</span>
-        <span class="brand-text">Jefferson<span class="brand-dot">.</span></span>
+      <a href="#inicio" class="brand" aria-label="Jefferson Geronimo, voltar ao início" data-i18n-attr="aria-label:brand.label">
+        Jefferson Geronimo
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Navegação principal" data-i18n-attr="aria-label:nav.label">
@@ -157,108 +156,71 @@
   </header>
 
   <main id="conteudo" tabindex="-1">
-    <!-- ============ HERO ============ -->
+    <!-- ============ TOPO ============ -->
     <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="status-pill">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span data-i18n="hero.status">Disponível para Back-end Júnior e Estágio Java</span>
-          </p>
+      <img class="city" src="assets/img/cidade.svg" alt="">
 
-          <h1 id="hero-title" class="hero-title">
-            <span class="hero-hello" data-i18n="hero.hello">Olá, eu sou</span>
-            Jefferson Silva Geronimo
-          </h1>
+      <div class="intro container">
+        <h1 id="hero-title"><span class="trail">Jefferson</span> <span class="trail">Geronimo</span></h1>
+        <p class="hero-role" data-i18n="hero.role">Analista de Dados Júnior</p>
+        <p class="hero-lead" data-i18n="hero.lead">Python, SQL, Excel e Power BI. Estagiário na área comercial B2B da Vivo, em São Paulo.</p>
 
-          <p class="hero-role">
-            <span data-i18n="hero.role">Desenvolvedor Back-end</span>
-            <span class="role-stack">Java · Spring Boot · APIs REST</span>
-          </p>
-
-          <p class="hero-lead" data-i18n="hero.lead">
-            Construo APIs e sistemas back-end confiáveis, com testes automatizados, integração contínua e qualidade tratada como parte do código, não como etapa final.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#projetos" class="btn btn-primary">
-              <span data-i18n="hero.ctaProjects">Ver projetos</span>
-              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </a>
-            <div class="cv-group" role="group" aria-labelledby="cv-hero">
-              <span class="cv-label" id="cv-hero">
-                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
-                <span data-i18n="cv.download">Baixar currículo</span>
-              </span>
-              <span class="cv-options">
-                <a class="cv-opt" href="assets/curriculo-jefferson-silva.pdf" download="Curriculo-Jefferson-Silva-Geronimo.pdf" hreflang="pt-BR" type="application/pdf">PT-BR<span class="sr-only" data-i18n="cv.pt">, em português (PDF)</span></a>
-                <a class="cv-opt" href="assets/resume-jefferson-silva-en.pdf" download="Resume-Jefferson-Silva-Geronimo-EN.pdf" hreflang="en" type="application/pdf">EN<span class="sr-only" data-i18n="cv.en">, em inglês (PDF)</span></a>
-              </span>
-            </div>
-          </div>
-
-          <ul class="hero-social" aria-label="Perfis profissionais" data-i18n-attr="aria-label:hero.profiles">
-            <li>
-              <a href="https://github.com/Jefferson-Silva-Geronimo" target="_blank" rel="noopener noreferrer" class="social-link">
-                <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
-                <span>GitHub</span>
-                <span class="sr-only" data-i18n="newTab">(abre em nova aba)</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.linkedin.com/in/jefferson-silva-geronimo-912229265" target="_blank" rel="noopener noreferrer" class="social-link">
-                <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
-                <span>LinkedIn</span>
-                <span class="sr-only" data-i18n="newTab">(abre em nova aba)</span>
-              </a>
-            </li>
-            <li class="hero-location">
-              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-              <span>São Paulo, SP</span>
-            </li>
-          </ul>
+        <div class="hero-actions">
+          <a href="#projetos" class="btn" data-i18n="hero.ctaProjects">Ver projetos</a>
+          <a class="btn" href="assets/curriculo-jefferson-silva.pdf" data-i18n-attr="href:cv.mainHref" target="_blank" rel="noopener noreferrer" type="application/pdf"><span data-i18n="cv.main">Currículo em PDF</span><span class="sr-only" data-i18n="newTab">(abre em nova aba)</span></a>
         </div>
 
-        <div class="hero-visual">
-          <div class="portrait">
-            <div class="portrait-ring" aria-hidden="true"></div>
-            <img src="assets/img/profile.jpeg" width="720" height="720" alt="Foto de Jefferson Silva Geronimo, sorrindo, de óculos e camiseta escura" data-i18n-attr="alt:hero.photoAlt">
-          </div>
-
-          <figure class="terminal" aria-label="Exemplo de saída de build com testes aprovados" data-i18n-attr="aria-label:hero.terminalLabel">
-            <div class="terminal-bar" aria-hidden="true">
-              <span></span><span></span><span></span>
-              <code>organizacao-recursos</code>
-            </div>
-            <pre class="terminal-body" aria-hidden="true"><code><span class="t-prompt">$</span> ./mvnw verify
-<span class="t-muted">[INFO]</span> Tests run: <span class="t-ok">665</span>, Failures: <span class="t-ok">0</span>
-<span class="t-muted">[INFO]</span> JaCoCo line coverage: <span class="t-ok">97%</span>
-<span class="t-muted">[INFO]</span> Quality Gate: <span class="t-ok">PASSED</span>
-<span class="t-success">BUILD SUCCESS</span><span class="t-cursor"></span></code></pre>
-          </figure>
-        </div>
+        <ul class="hero-social" aria-label="Perfis e currículo" data-i18n-attr="aria-label:hero.profiles">
+          <li><a href="https://github.com/Jefferson-Silva-Geronimo" target="_blank" rel="noopener noreferrer" class="social-link">
+            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span><span class="sr-only" data-i18n="newTab">(abre em nova aba)</span></a></li>
+          <li><a href="https://www.linkedin.com/in/jefferson-silva-geronimo-912229265" target="_blank" rel="noopener noreferrer" class="social-link">
+            <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg><span>LinkedIn</span><span class="sr-only" data-i18n="newTab">(abre em nova aba)</span></a></li>
+          <li><a href="assets/resume-jefferson-silva-en.pdf" data-i18n-attr="href:cv.otherHref" target="_blank" rel="noopener noreferrer" class="social-link" type="application/pdf">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="cv.other">Currículo em inglês</span><span class="sr-only" data-i18n="newTab">(abre em nova aba)</span></a></li>
+        </ul>
       </div>
 
-      <div class="container">
-        <dl class="metrics" aria-label="Números do projeto principal" data-i18n-attr="aria-label:metrics.label">
-          <div class="metric">
-            <dt data-i18n="metrics.tests">testes automatizados</dt>
-            <dd><span class="metric-value" data-count="1500" data-suffix="+">1.500+</span></dd>
+      <div class="hero-visual">
+        <svg class="moon" viewBox="0 0 300 300" aria-hidden="true" focusable="false"><circle cx="150" cy="150" r="150" fill="#d9d8cf"/><circle cx="70" cy="80" r="30" fill="#bdbcb4"/><circle cx="232" cy="70" r="20" fill="#bdbcb4"/><circle cx="262" cy="150" r="14" fill="#bdbcb4"/><circle cx="40" cy="170" r="16" fill="#bdbcb4"/><circle cx="235" cy="225" r="26" fill="#bdbcb4"/><circle cx="75" cy="240" r="20" fill="#bdbcb4"/><circle cx="150" cy="30" r="12" fill="#bdbcb4"/></svg>
+        <svg class="cables" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="none">
+            <path d="M60 0V70L30 100V300" stroke="#04040a" stroke-width="9"/>
+            <path d="M60 0V70L30 100V300" stroke="#02d7f2" stroke-width="2" opacity=".4"/>
+            <path class="pulse" pathLength="100" d="M60 0V70L30 100V300" stroke="#02d7f2" stroke-width="4" style="animation-duration:2.2s;animation-delay:-0.0s"/>
+            <path d="M110 0V40L80 70V300" stroke="#04040a" stroke-width="9"/>
+            <path d="M110 0V40L80 70V300" stroke="#fcee0a" stroke-width="2" opacity=".4"/>
+            <path class="pulse" pathLength="100" d="M110 0V40L80 70V300" stroke="#fcee0a" stroke-width="4" style="animation-duration:2.9s;animation-delay:-0.6s"/>
+            <path d="M170 0V110L140 140V300" stroke="#04040a" stroke-width="9"/>
+            <path d="M170 0V110L140 140V300" stroke="#02d7f2" stroke-width="2" opacity=".4"/>
+            <path class="pulse" pathLength="100" d="M170 0V110L140 140V300" stroke="#02d7f2" stroke-width="4" style="animation-duration:3.6s;animation-delay:-1.2s"/>
+            <path d="M200 0V300" stroke="#04040a" stroke-width="9"/>
+            <path d="M200 0V300" stroke="#ff2a6d" stroke-width="2" opacity=".4"/>
+            <path class="pulse" pathLength="100" d="M200 0V300" stroke="#ff2a6d" stroke-width="4" style="animation-duration:2.2s;animation-delay:-1.8s"/>
+            <path d="M235 0V90L265 120V300" stroke="#04040a" stroke-width="9"/>
+            <path d="M235 0V90L265 120V300" stroke="#02d7f2" stroke-width="2" opacity=".4"/>
+            <path class="pulse" pathLength="100" d="M235 0V90L265 120V300" stroke="#02d7f2" stroke-width="4" style="animation-duration:2.9s;animation-delay:-2.4s"/>
+            <path d="M300 0V50L330 80V300" stroke="#04040a" stroke-width="9"/>
+            <path d="M300 0V50L330 80V300" stroke="#fcee0a" stroke-width="2" opacity=".4"/>
+            <path class="pulse" pathLength="100" d="M300 0V50L330 80V300" stroke="#fcee0a" stroke-width="4" style="animation-duration:3.6s;animation-delay:-3.0s"/>
+            <path d="M340 0V30L372 62V300" stroke="#04040a" stroke-width="9"/>
+            <path d="M340 0V30L372 62V300" stroke="#02d7f2" stroke-width="2" opacity=".4"/>
+            <path class="pulse" pathLength="100" d="M340 0V30L372 62V300" stroke="#02d7f2" stroke-width="4" style="animation-duration:2.2s;animation-delay:-3.6s"/>
+          </svg>
+        <figure class="link">
+          <div class="screen">
+            <img class="me" src="assets/img/hero.webp" width="860" height="780" alt="Foto de Jefferson Geronimo, sorrindo, de óculos e camiseta escura" data-i18n-attr="alt:hero.photoAlt" fetchpriority="high">
+            <img class="ghost" src="assets/img/hero.webp" width="860" height="780" alt="" aria-hidden="true">
+            <img class="ghost" src="assets/img/hero.webp" width="860" height="780" alt="" aria-hidden="true">
           </div>
-          <div class="metric">
-            <dt data-i18n="metrics.coverage">de cobertura de código</dt>
-            <dd><span class="metric-value" data-count="97" data-suffix="%">97%</span></dd>
-          </div>
-          <div class="metric">
-            <dt data-i18n="metrics.bugs">bugs e vulnerabilidades no SonarCloud</dt>
-            <dd><span class="metric-value">0</span></dd>
-          </div>
-          <div class="metric">
-            <dt data-i18n="metrics.projects">projetos completos publicados</dt>
-            <dd><span class="metric-value" data-count="5">5</span></dd>
-          </div>
-        </dl>
+          <svg class="frame" viewBox="0 0 400 400" aria-hidden="true" focusable="false" fill="none">
+              <path d="M36 6H394V364L364 394H6V36Z" stroke="#02d7f2" stroke-width="2"/>
+              <path d="M6 110V36L36 6H130M394 290V364L364 394H270" stroke="#fcee0a" stroke-width="7"/>
+              <path d="M394 60V120M6 280V340" stroke="#ff2a6d" stroke-width="7"/>
+            </svg>
+        </figure>
       </div>
+
+      <canvas class="rain" aria-hidden="true"></canvas>
+      <button type="button" class="pause" id="hero-pause" hidden>Pausar animação</button>
     </section>
 
     <!-- ============ SOBRE ============ -->
@@ -323,7 +285,7 @@
     </section>
 
     <!-- ============ PROJETOS ============ -->
-    <section class="section section-alt" id="projetos" aria-labelledby="projetos-title">
+    <section class="section section-alt" id="projetos" tabindex="-1" aria-labelledby="projetos-title">
       <div class="container">
         <header class="section-head reveal">
           <p class="kicker"><span class="kicker-num">02</span> <span data-i18n="projects.kicker">Projetos</span></p>
@@ -707,6 +669,7 @@
   <script src="js/i18n.js" defer></script>
   <script src="js/covers.js" defer></script>
   <script src="js/preferences.js" defer></script>
+  <script src="js/hero.js" defer></script>
   <script src="js/projects.js" defer></script>
   <script src="js/contact.js" defer></script>
   <script src="js/main.js" defer></script>

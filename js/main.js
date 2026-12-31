@@ -68,9 +68,9 @@
     });
     btn.setAttribute("aria-label", JSG.i18n.t("menuOpen"));
 
-    // Link "pular para o conteúdo" leva o foco para o <main>
+    // Link "pular para os projetos" leva também o foco para a seção
     document.querySelector(".skip-link").addEventListener("click", function () {
-      setTimeout(function () { document.getElementById("conteudo").focus(); }, 0);
+      setTimeout(function () { document.getElementById("projetos").focus({ preventScroll: true }); }, 0);
     });
   }
 
@@ -127,55 +127,6 @@
     items.forEach(function (el) { observer.observe(el); });
   }
 
-  /* ---------- Contadores das métricas ---------- */
-
-  function formatNumber(n) {
-    return n.toLocaleString(JSG.i18n.lang === "en" ? "en-US" : "pt-BR");
-  }
-
-  function renderCounters(final) {
-    document.querySelectorAll("[data-count]").forEach(function (el) {
-      var target = Number(el.getAttribute("data-count"));
-      var suffix = el.getAttribute("data-suffix") || "";
-      if (final || el.dataset.done) el.textContent = formatNumber(target) + suffix;
-    });
-  }
-
-  function initCounters() {
-    var els = document.querySelectorAll("[data-count]");
-    if (!els.length) return;
-
-    if (!("IntersectionObserver" in window) || JSG.prefs.reducedMotion()) {
-      els.forEach(function (el) { el.dataset.done = "1"; });
-      renderCounters(true);
-      return;
-    }
-
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var el = entry.target;
-        observer.unobserve(el);
-        var target = Number(el.getAttribute("data-count"));
-        var suffix = el.getAttribute("data-suffix") || "";
-        var start = performance.now();
-        var duration = 1400;
-
-        function tick(now) {
-          var p = Math.min((now - start) / duration, 1);
-          var eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = formatNumber(Math.round(target * eased)) + suffix;
-          if (p < 1) requestAnimationFrame(tick);
-          else el.dataset.done = "1";
-        }
-        requestAnimationFrame(tick);
-      });
-    }, { threshold: 0.6 });
-
-    els.forEach(function (el) { observer.observe(el); });
-    document.addEventListener("jsg:lang", function () { renderCounters(false); });
-  }
-
   /* ---------- Progresso do curso ---------- */
 
   function initCourseProgress() {
@@ -208,12 +159,12 @@
     if (year) year.textContent = String(new Date().getFullYear());
 
     JSG.prefs.init();
+    JSG.hero.init();
     JSG.projectsUI.init();
     JSG.contactUI.init();
     initHeader();
     initActiveSection();
     initReveal();
-    initCounters();
     initCourseProgress();
   }
 

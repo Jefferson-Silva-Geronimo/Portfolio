@@ -10,14 +10,12 @@
   z-index: 100;
   height: var(--header-h);
   border-bottom: 1px solid transparent;
-  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), backdrop-filter var(--dur);
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 
 .site-header.is-scrolled {
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  background: var(--bg);
   border-bottom-color: var(--border);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  backdrop-filter: blur(14px) saturate(140%);
 }
 
 .header-inner {
@@ -28,31 +26,28 @@
   gap: 1rem;
 }
 
+/* O nome já está no topo da página: aqui ele só aparece ao rolar */
 .brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
   font-family: var(--font-display);
   font-weight: 700;
-}
-
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
-}
-
-.brand-text {
   font-size: 1.15rem;
+  text-transform: uppercase;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0.2s;
 }
 
-.brand-dot {
+.is-scrolled .brand {
+  opacity: 1;
+  visibility: visible;
+}
+
+.brand:hover {
   color: var(--accent);
+}
+
+.site-nav {
+  margin-left: auto;
 }
 
 .nav-list {
@@ -89,6 +84,7 @@
 
 .header-actions {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 0.4rem;
 }
@@ -108,6 +104,10 @@
   background: var(--surface);
   color: var(--text);
   transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+}
+
+.icon-btn .icon {
+  max-width: none;
 }
 
 .icon-btn:hover {
@@ -1140,8 +1140,8 @@
 }
 
 @media (max-width: 420px) {
-  .brand-text {
-    display: none;
+  .brand {
+    font-size: 0.95rem;
   }
 
   .header-actions {

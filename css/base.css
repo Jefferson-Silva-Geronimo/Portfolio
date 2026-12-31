@@ -163,12 +163,14 @@ main:focus {
   text-decoration: underline;
 }
 
-/* Reduzir animações: preferência do sistema ou do usuário */
+/* Reduzir animações: preferência do sistema ou do visitante.
+   O topo (.hero.is-on) só escapa quando a pessoa clica em "Ligar animação". */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+  *:not(.hero.is-on *),
+  *:not(.hero.is-on *)::before,
+  *:not(.hero.is-on *)::after {
+    animation: none !important;
     transition-duration: 0.01ms !important;
   }
 }
@@ -177,11 +179,10 @@ main:focus {
   scroll-behavior: auto;
 }
 
-:root[data-reduce-motion="true"] *,
-:root[data-reduce-motion="true"] *::before,
-:root[data-reduce-motion="true"] *::after {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
+:root[data-reduce-motion="true"] *:not(.hero.is-on *),
+:root[data-reduce-motion="true"] *:not(.hero.is-on *)::before,
+:root[data-reduce-motion="true"] *:not(.hero.is-on *)::after {
+  animation: none !important;
   transition-duration: 0.01ms !important;
 }
 

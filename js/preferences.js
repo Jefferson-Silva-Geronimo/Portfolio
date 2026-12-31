@@ -79,6 +79,16 @@
     if (links) links.checked = !!prefs.underlineLinks;
   }
 
+  /* Avisa o topo da página, que pausa ou religa a cena */
+  function motionChanged() {
+    document.dispatchEvent(new CustomEvent("jsg:motion"));
+  }
+
+  if (window.matchMedia) {
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (calm.addEventListener) calm.addEventListener("change", motionChanged);
+  }
+
   function initA11yPanel() {
     var toggle = document.getElementById("a11y-toggle");
     var panel = document.getElementById("a11y-panel");
@@ -138,6 +148,7 @@
     document.getElementById("pref-motion").addEventListener("change", function (e) {
       set("reduceMotion", e.target.checked);
       renderA11y();
+      motionChanged();
     });
 
     document.getElementById("pref-links").addEventListener("change", function (e) {
@@ -151,6 +162,7 @@
       delete prefs.underlineLinks;
       save();
       renderA11y();
+      motionChanged();
       if (JSG.toast) JSG.toast(JSG.i18n.t("prefsReset"));
     });
   }
