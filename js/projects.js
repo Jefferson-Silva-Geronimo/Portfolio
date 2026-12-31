@@ -230,9 +230,10 @@
     if (openProjectId) fillProject(byId(openProjectId));
 
     // Projetos prontos: troca a lista simples do HTML pela versão completa
-    document.getElementById("projects-fallback").hidden = true;
-    document.querySelector(".filters").hidden = false;
-    document.querySelector(".extras").hidden = false;
+    // (o "if" cobre quem ainda tem uma versão anterior da página no cache)
+    var fallback = document.getElementById("projects-fallback");
+    if (fallback) fallback.hidden = true;
+    document.querySelectorAll(".filters, .extras").forEach(function (el) { el.hidden = false; });
   }
 
   JSG.projectsUI = {
