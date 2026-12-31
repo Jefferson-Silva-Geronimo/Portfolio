@@ -1,9 +1,11 @@
 /* =========================================================
-   Projetos: destaque, grade com filtros, extras e modal de detalhes
+   Projetos: contratos por área, filtros, extras e janelas
+   de detalhes e de tela ampliada
    ========================================================= */
 
 (function () {
   var JSG = window.JSG;
+  var GROUPS = ["data", "engineering"];
   var activeFilter = "all";
   var lastTrigger = null;
   var openProjectId = null;
@@ -16,84 +18,94 @@
       .replace(/"/g, "&quot;");
   }
 
-  function icon(id) {
-    return '<svg class="icon" aria-hidden="true"><use href="#' + id + '"/></svg>';
-  }
-
-  /* Capas em áreas com proporção variável usam "meet" para não cortar a ilustração */
-  function fullCover(id) {
-    return JSG.cover(id).replace("xMidYMid slice", "xMidYMid meet");
+  function byId(id) {
+    return JSG.projects.filter(function (p) { return p.id === id; })[0];
   }
 
   function metricValue(m) {
     return JSG.i18n.lang === "en" && m.valueEn ? m.valueEn : m.value;
   }
 
-  function chips(list, limit) {
-    var items = limit ? list.slice(0, limit) : list;
-    var html = items.map(function (t) { return '<li class="chip">' + esc(t) + "</li>"; }).join("");
-    if (limit && list.length > limit) html += '<li class="chip">+' + (list.length - limit) + "</li>";
-    return html;
+  function listItems(items) {
+    return items.map(function (text) { return "<li>" + esc(text) + "</li>"; }).join("");
   }
 
-  /* ---------- Destaque ---------- */
+  /* ---------- Lado direito dos contratos largos ---------- */
 
-  function renderFeatured() {
-    var slot = document.getElementById("featured-project");
-    var p = JSG.projects.filter(function (x) { return x.featured; })[0];
-    if (!slot || !p) return;
-    var t = JSG.i18n.t;
+  function renderChart(chart) {
     var pick = JSG.i18n.pick;
-
-    var stats = p.metrics.slice(0, 4).map(function (m) {
-      return "<div><dt>" + esc(pick(m)) + "</dt><dd>" + esc(metricValue(m)) + "</dd></div>";
+    var max = chart.rows[0][1];
+    var rows = chart.rows.map(function (row, i) {
+      var width = Math.round(row[1] / max * 100);
+      return '<li class="chart-row' + (i < chart.highlight ? " is-high" : "") + '"><span>' + esc(row[0]) + '</span><i style="--w:' + width + '%" aria-hidden="true"></i><span>US$ ' + row[1] + "</span></li>";
     }).join("");
-
-    slot.innerHTML =
-      '<article class="featured reveal is-visible" aria-labelledby="featured-title">' +
-        '<div class="featured-cover cover">' + fullCover(p.id) + "</div>" +
-        '<div class="featured-body">' +
-          '<p class="featured-label">★ ' + esc(t("featured")) + "</p>" +
-          '<p class="pc-type">' + esc(pick(p.type)) + "</p>" +
-          '<h3 class="featured-title" id="featured-title">' + esc(pick(p.title)) + "</h3>" +
-          '<p class="featured-desc">' + esc(pick(p.short)) + "</p>" +
-          '<dl class="featured-stats">' + stats + "</dl>" +
-          '<ul class="chips">' + chips(p.tech, 8) + "</ul>" +
-          '<div class="featured-actions">' +
-            '<button type="button" class="btn btn-primary" data-open-project="' + p.id + '">' + esc(t("caseStudy")) + icon("i-arrow") + "</button>" +
-            '<a class="btn btn-secondary" href="' + p.github + '" target="_blank" rel="noopener noreferrer">' + icon("i-github") + "<span>" + esc(t("code")) + '</span><span class="sr-only">' + esc(t("newTab")) + "</span></a>" +
-          "</div>" +
-        "</div>" +
-      "</article>";
+    return '<figure><figcaption class="aside-title">' + esc(pick(chart.caption)) + '</figcaption><ul class="chart">' + rows + '</ul><p class="source">' + esc(pick(chart.total)) + "</p></figure>";
   }
 
-  /* ---------- Grade ---------- */
+  function renderList(list) {
+    var pick = JSG.i18n.pick;
+    return '<div><p class="aside-title">' + esc(pick(list.caption)) + '</p><ul class="bullets">' + listItems(pick(list.items)) + "</ul></div>";
+  }
 
-  function renderGrid() {
-    var grid = document.getElementById("projects-grid");
-    if (!grid) return;
+  function renderShots(shots) {
+    var pick = JSG.i18n.pick;
+    var items = shots.items.map(function (s) {
+      var label = esc(pick(s));
+      return '<button type="button" data-shot="' + s.src + '" aria-label="' + esc(JSG.i18n.t("enlarge", { t: pick(s) })) + '"><img src="' + s.src + '" alt="' + label + '" width="' + s.width + '" height="' + s.height + '" loading="lazy"></button>';
+    }).join("");
+    return '<figure><div class="shots">' + items + '</div><figcaption class="source">' + esc(pick(shots.caption)) + "</figcaption></figure>";
+  }
+
+  function renderAside(p) {
+    if (p.chart) return renderChart(p.chart);
+    if (p.list) return renderList(p.list);
+    if (p.shots) return renderShots(p.shots);
+    return "";
+  }
+
+  /* ---------- Contratos ---------- */
+
+  function renderContract(p) {
     var t = JSG.i18n.t;
     var pick = JSG.i18n.pick;
+    var title = pick(p.title);
 
-    grid.innerHTML = JSG.projects.filter(function (p) { return !p.featured; }).map(function (p) {
-      var title = pick(p.title);
-      return (
-        '<li class="project-card" data-categories="' + p.categories.join(" ") + '">' +
-          '<div class="pc-cover cover">' + JSG.cover(p.id) + "</div>" +
-          '<div class="pc-body">' +
-            '<p class="pc-type">' + esc(pick(p.type)) + "</p>" +
-            '<h3 class="pc-title"><button type="button" class="pc-open" data-open-project="' + p.id + '" aria-label="' + esc(t("openDetails", { t: title })) + '">' + esc(title) + "</button></h3>" +
-            '<p class="pc-desc">' + esc(pick(p.short)) + "</p>" +
-            '<ul class="chips" aria-label="Stack">' + chips(p.tech, 5) + "</ul>" +
-            '<div class="pc-foot">' +
-              '<span class="pc-more" aria-hidden="true">' + esc(t("details")) + icon("i-arrow") + "</span>" +
-              '<a class="pc-gh" href="' + p.github + '" target="_blank" rel="noopener noreferrer">' + icon("i-github") + "<span>" + esc(t("repo")) + '</span><span class="sr-only"> ' + esc(title) + " " + esc(t("newTab")) + "</span></a>" +
+    function row(label, value, css) {
+      return "<dt>" + esc(t(label)) + "</dt><dd" + (css ? ' class="' + css + '"' : "") + ">" + esc(value) + "</dd>";
+    }
+
+    return (
+      '<li class="contract' + (p.wide ? " contract--wide" : "") + '" data-categories="' + p.categories.join(" ") + '">' +
+        "<article>" +
+          '<p class="contract-bar"><span>' + esc(pick(p.type)) + "</span><span>" + esc(pick(p.status)) + "</span></p>" +
+          '<div class="contract-in">' +
+            "<div>" +
+              '<h4 class="contract-title">' + esc(title) + "</h4>" +
+              '<dl class="terms">' +
+                row("problem", pick(p.brief)) +
+                row("work", pick(p.work)) +
+                row("tools", (p.toolsShort || p.tech).join(", "), "mono") +
+                row("result", pick(p.result)) +
+              "</dl>" +
+              '<p class="source">' + esc(pick(p.source)) + "</p>" +
+              '<div class="contract-actions">' +
+                '<button type="button" class="btn" data-open-project="' + p.id + '">' + esc(t("details")) + '<span class="sr-only">: ' + esc(title) + "</span></button>" +
+                '<a class="btn" href="' + p.github + '" target="_blank" rel="noopener noreferrer">' + esc(t("github")) + '<span class="sr-only">: ' + esc(title) + " " + esc(t("newTab")) + "</span></a>" +
+              "</div>" +
             "</div>" +
+            renderAside(p) +
           "</div>" +
-        "</li>"
-      );
-    }).join("");
+        "</article>" +
+      "</li>"
+    );
+  }
 
+  function renderGroups() {
+    GROUPS.forEach(function (group) {
+      var list = document.getElementById("projects-" + group);
+      if (!list) return;
+      list.innerHTML = JSG.projects.filter(function (p) { return p.group === group; }).map(renderContract).join("");
+    });
     applyFilter(activeFilter, false);
   }
 
@@ -104,13 +116,7 @@
     var pick = JSG.i18n.pick;
 
     list.innerHTML = JSG.extras.map(function (x) {
-      return (
-        '<li class="extra">' +
-          '<div class="extra-cover cover" aria-hidden="true">' + JSG.cover(x.id) + "</div>" +
-          '<div class="extra-body"><h4>' + esc(pick(x.title)) + "</h4><p>" + esc(pick(x.short)) + "</p></div>" +
-          '<a class="pc-gh" href="' + x.github + '" target="_blank" rel="noopener noreferrer">' + icon("i-github") + '<span class="sr-only">' + esc(t("repo")) + " " + esc(pick(x.title)) + " " + esc(t("newTab")) + "</span></a>" +
-        "</li>"
-      );
+      return '<li><a href="' + x.github + '" target="_blank" rel="noopener noreferrer">' + esc(pick(x.title)) + '<span class="sr-only"> ' + esc(t("newTab")) + "</span></a> <span>" + esc(pick(x.short)) + "</span></li>";
     }).join("");
   }
 
@@ -118,23 +124,20 @@
 
   function applyFilter(filter, announce) {
     activeFilter = filter;
-    var cards = document.querySelectorAll("#projects-grid .project-card");
-    var visible = 0;
+    var total = 0;
 
-    cards.forEach(function (card) {
-      var show = filter === "all" || card.getAttribute("data-categories").split(" ").indexOf(filter) !== -1;
-      card.hidden = !show;
-      if (show) visible++;
+    GROUPS.forEach(function (group) {
+      var list = document.getElementById("projects-" + group);
+      if (!list) return;
+      var visible = 0;
+      list.querySelectorAll(".contract").forEach(function (card) {
+        var show = filter === "all" || card.getAttribute("data-categories").split(" ").indexOf(filter) !== -1;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      list.closest(".project-group").hidden = !visible;
+      total += visible;
     });
-
-    // O projeto em destaque também conta quando se encaixa no filtro
-    var featured = JSG.projects.filter(function (p) { return p.featured; })[0];
-    var featuredSlot = document.getElementById("featured-project");
-    if (featured && featuredSlot) {
-      var showFeatured = filter === "all" || featured.categories.indexOf(filter) !== -1;
-      featuredSlot.hidden = !showFeatured;
-      if (showFeatured) visible++;
-    }
 
     document.querySelectorAll(".filter-btn").forEach(function (btn) {
       btn.setAttribute("aria-pressed", String(btn.getAttribute("data-filter") === filter));
@@ -142,100 +145,102 @@
 
     if (announce) {
       var status = document.getElementById("filter-status");
-      if (status) status.textContent = visible === 1 ? JSG.i18n.t("filterStatusOne") : JSG.i18n.t("filterStatus", { n: visible });
+      if (status) status.textContent = total === 1 ? JSG.i18n.t("filterStatusOne") : JSG.i18n.t("filterStatus", { n: total });
     }
   }
 
-  /* ---------- Modal ---------- */
+  /* ---------- Janelas ---------- */
 
-  var dialog;
-
-  function fillDialog(p) {
-    var t = JSG.i18n.t;
-    var pick = JSG.i18n.pick;
-
-    document.getElementById("pd-cover").innerHTML = fullCover(p.id);
-    document.getElementById("pd-cover").className = "pd-cover cover";
-    document.getElementById("pd-type").textContent = pick(p.type);
-    document.getElementById("pd-title").textContent = pick(p.title);
-    document.getElementById("pd-desc").textContent = pick(p.description);
-    document.getElementById("pd-problem").textContent = pick(p.problem);
-
-    document.getElementById("pd-metrics").innerHTML = (p.metrics || []).map(function (m) {
-      return "<div><dt>" + esc(pick(m)) + "</dt><dd>" + esc(metricValue(m)) + "</dd></div>";
-    }).join("");
-
-    document.getElementById("pd-highlights").innerHTML = pick(p.highlights).map(function (h) {
-      return "<li>" + esc(h) + "</li>";
-    }).join("");
-
-    document.getElementById("pd-tech").innerHTML = chips(p.tech);
-
-    document.getElementById("pd-actions").innerHTML =
-      '<a class="btn btn-primary" href="' + p.github + '" target="_blank" rel="noopener noreferrer">' + icon("i-github") + "<span>" + esc(t("code")) + "</span>" + icon("i-external") + '<span class="sr-only">' + esc(t("newTab")) + "</span></a>";
-  }
-
-  function openDialog(id, trigger) {
-    var p = JSG.projects.filter(function (x) { return x.id === id; })[0];
-    if (!p || !dialog) return;
+  function show(dialog, trigger) {
     lastTrigger = trigger || document.activeElement;
-    openProjectId = id;
-    fillDialog(p);
-
-    if (typeof dialog.showModal === "function") {
-      dialog.showModal();
-    } else {
-      dialog.setAttribute("open", "");
-    }
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
     document.body.classList.add("no-scroll");
-    dialog.querySelector(".pd-inner").scrollTop = 0;
-    document.getElementById("pd-close").focus();
   }
 
-  function closeDialog() {
-    if (!dialog || !dialog.open) return;
+  function hide(dialog) {
+    if (!dialog.open) return;
     if (typeof dialog.close === "function") dialog.close();
     else dialog.removeAttribute("open");
   }
 
-  function initDialog() {
-    dialog = document.getElementById("project-dialog");
-    if (!dialog) return;
+  function initDialog(dialog, closeBtn, onClose) {
+    closeBtn.addEventListener("click", function () { hide(dialog); });
 
-    document.getElementById("pd-close").addEventListener("click", closeDialog);
-
-    // Clique no fundo (fora do conteúdo) fecha o modal
+    // Clique no fundo (fora do conteúdo) fecha a janela
     dialog.addEventListener("click", function (e) {
-      if (e.target === dialog) closeDialog();
+      if (e.target === dialog) hide(dialog);
     });
 
     dialog.addEventListener("close", function () {
       document.body.classList.remove("no-scroll");
-      openProjectId = null;
+      if (onClose) onClose();
       if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
     });
+  }
+
+  function fillProject(p) {
+    var t = JSG.i18n.t;
+    var pick = JSG.i18n.pick;
+
+    document.getElementById("pd-type").textContent = pick(p.type);
+    document.getElementById("pd-status").textContent = pick(p.status);
+    document.getElementById("pd-title").textContent = pick(p.title);
+    document.getElementById("pd-desc").textContent = pick(p.description);
+    document.getElementById("pd-problem").textContent = pick(p.problem);
+    document.getElementById("pd-source").textContent = pick(p.source);
+
+    document.getElementById("pd-metrics").innerHTML = p.metrics.map(function (m) {
+      return "<div><dt>" + esc(pick(m)) + "</dt><dd>" + esc(metricValue(m)) + "</dd></div>";
+    }).join("");
+
+    document.getElementById("pd-highlights").innerHTML = listItems(pick(p.highlights));
+    document.getElementById("pd-tech").textContent = p.tech.join(", ");
+
+    document.getElementById("pd-actions").innerHTML =
+      '<a class="btn" href="' + p.github + '" target="_blank" rel="noopener noreferrer">' + esc(t("github")) + '<span class="sr-only"> ' + esc(t("newTab")) + "</span></a>";
+  }
+
+  function openProject(id, trigger) {
+    var p = byId(id);
+    var dialog = document.getElementById("project-dialog");
+    if (!p || !dialog) return;
+    openProjectId = id;
+    fillProject(p);
+    show(dialog, trigger);
+    dialog.querySelector(".pd-inner").scrollTop = 0;
+    document.getElementById("pd-close").focus();
+  }
+
+  function openShot(trigger) {
+    var thumb = trigger.querySelector("img");
+    var img = document.getElementById("shot-img");
+    img.src = thumb.getAttribute("src");
+    img.alt = thumb.alt;
+    img.width = thumb.width;
+    img.height = thumb.height;
+    show(document.getElementById("shot-dialog"), trigger);
   }
 
   /* ---------- Inicialização ---------- */
 
   function renderAll() {
-    renderFeatured();
-    renderGrid();
+    renderGroups();
     renderExtras();
-    if (openProjectId) {
-      var p = JSG.projects.filter(function (x) { return x.id === openProjectId; })[0];
-      if (p) fillDialog(p);
-    }
+    if (openProjectId) fillProject(byId(openProjectId));
   }
 
   JSG.projectsUI = {
     init: function () {
-      initDialog();
+      initDialog(document.getElementById("project-dialog"), document.getElementById("pd-close"), function () { openProjectId = null; });
+      initDialog(document.getElementById("shot-dialog"), document.getElementById("shot-close"));
       renderAll();
 
       document.addEventListener("click", function (e) {
         var opener = e.target.closest("[data-open-project]");
-        if (opener) openDialog(opener.getAttribute("data-open-project"), opener);
+        if (opener) openProject(opener.getAttribute("data-open-project"), opener);
+        var shot = e.target.closest("[data-shot]");
+        if (shot) openShot(shot);
       });
 
       document.querySelectorAll(".filter-btn").forEach(function (btn) {
@@ -244,14 +249,7 @@
         });
       });
 
-      document.addEventListener("jsg:lang", function () {
-        var focusedId = document.activeElement && document.activeElement.getAttribute("data-open-project");
-        renderAll();
-        if (focusedId) {
-          var again = document.querySelector('.pc-open[data-open-project="' + focusedId + '"]');
-          if (again) again.focus();
-        }
-      });
+      document.addEventListener("jsg:lang", renderAll);
     }
   };
 })();

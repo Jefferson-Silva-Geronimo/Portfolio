@@ -208,7 +208,7 @@ main:focus {
 }
 
 @media (forced-colors: active) {
-  .btn, .chip, .filter-btn, .icon-btn, .project-card, .skill-card {
+  .btn, .filter-btn, .icon-btn, .contract {
     border: 1px solid CanvasText;
   }
 }

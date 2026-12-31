@@ -285,38 +285,43 @@
     </section>
 
     <!-- ============ PROJETOS ============ -->
-    <section class="section section-alt" id="projetos" tabindex="-1" aria-labelledby="projetos-title">
+    <section class="section" id="projetos" aria-labelledby="projetos-title" tabindex="-1">
       <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker"><span class="kicker-num">02</span> <span data-i18n="projects.kicker">Projetos</span></p>
-          <h2 id="projetos-title" class="section-title" data-i18n="projects.title">O que eu já construí</h2>
-          <p class="section-sub" data-i18n="projects.sub">Do sistema full stack com mais de 1.500 testes às automações de dados usadas no dia a dia. Clique em um projeto para ver os detalhes.</p>
+        <header class="section-head">
+          <h2 id="projetos-title" class="section-title" data-i18n="projects.title">Contratos concluídos</h2>
+          <p class="section-sub" data-i18n="projects.sub">Meus projetos em formato de contrato: problema, o que fiz, ferramentas, resultado e fonte. Os números vêm da fonte citada em cada um.</p>
         </header>
 
-        <div id="featured-project" class="featured-slot"></div>
-
-        <div class="filters reveal" role="group" aria-label="Filtrar projetos por área" data-i18n-attr="aria-label:projects.filterLabel">
+        <div class="filters" role="group" aria-label="Filtrar projetos por área" data-i18n-attr="aria-label:projects.filterLabel">
           <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" data-i18n="projects.filter.all">Todos</button>
+          <button type="button" class="filter-btn" data-filter="data" aria-pressed="false" data-i18n="projects.filter.data">Dados e automação</button>
+          <button type="button" class="filter-btn" data-filter="fullstack" aria-pressed="false" data-i18n="projects.filter.fullstack">Full stack</button>
           <button type="button" class="filter-btn" data-filter="backend" aria-pressed="false" data-i18n="projects.filter.backend">Back-end</button>
-          <button type="button" class="filter-btn" data-filter="fullstack" aria-pressed="false" data-i18n="projects.filter.fullstack">Full Stack</button>
-          <button type="button" class="filter-btn" data-filter="data" aria-pressed="false" data-i18n="projects.filter.data">Dados e Automação</button>
         </div>
         <p class="sr-only" id="filter-status" role="status" aria-live="polite"></p>
 
-        <ul class="projects-grid" id="projects-grid" aria-label="Lista de projetos" data-i18n-attr="aria-label:projects.listLabel"></ul>
+        <div class="project-group">
+          <h3 class="group-title" id="group-data" data-i18n="projects.group.data">Dados</h3>
+          <ul class="contracts" id="projects-data" aria-labelledby="group-data"></ul>
+        </div>
+
+        <div class="project-group">
+          <h3 class="group-title" id="group-engineering" data-i18n="projects.group.engineering">Engenharia</h3>
+          <ul class="contracts" id="projects-engineering" aria-labelledby="group-engineering"></ul>
+        </div>
 
         <noscript>
           <ul class="noscript-list">
-            <li><a href="https://github.com/Jefferson-Silva-Geronimo/Projeto-QA-Organizador-de-Recursos-Jefferson">Organização de Recursos: Sistema de Reservas Full Stack</a></li>
-            <li><a href="https://github.com/Jefferson-Silva-Geronimo/SistemaDePagamentosMS">Microsserviços de Pedidos e Pagamentos</a></li>
-            <li><a href="https://github.com/Jefferson-Silva-Geronimo/Projeto-PI-4-Semestre-Jefferson">AutoManager: Sistema de Vendas de Veículos</a></li>
-            <li><a href="https://github.com/Jefferson-Silva-Geronimo/automacao-relatorio-vendas-python">Automação de Relatórios de Vendas</a></li>
             <li><a href="https://github.com/Jefferson-Silva-Geronimo/superstore-sales-analysis">Superstore Sales Analysis</a></li>
+            <li><a href="https://github.com/Jefferson-Silva-Geronimo/automacao-relatorio-vendas-python">Automação de Relatórios de Vendas</a></li>
+            <li><a href="https://github.com/Jefferson-Silva-Geronimo/Projeto-PI-4-Semestre-Jefferson">AutoCenter</a></li>
+            <li><a href="https://github.com/Jefferson-Silva-Geronimo/Projeto-QA-Organizador-de-Recursos-Jefferson">Organização de Recursos</a></li>
+            <li><a href="https://github.com/Jefferson-Silva-Geronimo/SistemaDePagamentosMS">Microsserviços de Pedidos e Pagamentos</a></li>
           </ul>
         </noscript>
 
-        <div class="extras reveal">
-          <h3 class="extras-title" data-i18n="projects.extrasTitle">Outros projetos de estudo</h3>
+        <div class="extras">
+          <h3 class="group-title" data-i18n="projects.extrasTitle">Outros projetos de estudo</h3>
           <ul class="extras-list" id="extras-list"></ul>
         </div>
       </div>
@@ -631,43 +636,48 @@
     </div>
   </footer>
 
-  <!-- Modal de detalhes do projeto -->
+  <!-- Detalhes do projeto -->
   <dialog class="project-dialog" id="project-dialog" aria-labelledby="pd-title">
     <div class="pd-inner">
+      <p class="contract-bar"><span id="pd-type"></span><span id="pd-status"></span></p>
       <button type="button" class="icon-btn pd-close" id="pd-close" aria-label="Fechar detalhes" data-i18n-attr="aria-label:dialog.close">
         <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
       </button>
-      <div class="pd-cover" id="pd-cover" aria-hidden="true"></div>
       <div class="pd-body">
-        <p class="pd-type" id="pd-type"></p>
         <h2 class="pd-title" id="pd-title"></h2>
-        <p class="pd-desc" id="pd-desc"></p>
+        <p id="pd-desc"></p>
 
         <dl class="pd-metrics" id="pd-metrics"></dl>
 
         <div class="pd-block">
-          <h3 data-i18n="dialog.problem">O problema</h3>
+          <h3 data-i18n="dialog.problem">Problema</h3>
           <p id="pd-problem"></p>
         </div>
         <div class="pd-block">
-          <h3 data-i18n="dialog.highlights">O que eu fiz</h3>
-          <ul class="check-list" id="pd-highlights"></ul>
+          <h3 data-i18n="dialog.highlights">O que fiz</h3>
+          <ul class="bullets" id="pd-highlights"></ul>
         </div>
         <div class="pd-block">
-          <h3 data-i18n="dialog.stack">Tecnologias</h3>
-          <ul class="chips" id="pd-tech"></ul>
+          <h3 data-i18n="dialog.stack">Ferramentas</h3>
+          <p class="mono" id="pd-tech"></p>
         </div>
 
+        <p class="source" id="pd-source"></p>
         <div class="pd-actions" id="pd-actions"></div>
       </div>
     </div>
+  </dialog>
+
+  <!-- Tela ampliada -->
+  <dialog class="shot-dialog" id="shot-dialog" aria-label="Tela ampliada" data-i18n-attr="aria-label:shot.label">
+    <img id="shot-img" alt="">
+    <button type="button" class="btn btn-block" id="shot-close" data-i18n="shot.close">Fechar</button>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/data.js" defer></script>
   <script src="js/i18n.js" defer></script>
-  <script src="js/covers.js" defer></script>
   <script src="js/preferences.js" defer></script>
   <script src="js/hero.js" defer></script>
   <script src="js/projects.js" defer></script>
