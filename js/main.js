@@ -3,7 +3,7 @@
    ========================================================= */
 
 (function () {
-  var JSG = window.JSG;
+  var JSG = window.JSG = window.JSG || {};
 
   /* ---------- Toast ---------- */
 
@@ -27,6 +27,10 @@
     var btn = document.getElementById("menu-toggle");
     var mobile = window.matchMedia("(max-width: 960px)");
 
+    function labelMenu(open) {
+      if (JSG.i18n) btn.setAttribute("aria-label", JSG.i18n.t(open ? "menuClose" : "menuOpen"));
+    }
+
     function onScroll() {
       header.classList.toggle("is-scrolled", window.scrollY > 8);
     }
@@ -35,7 +39,7 @@
 
     function setMenu(open, returnFocus) {
       btn.setAttribute("aria-expanded", String(open));
-      btn.setAttribute("aria-label", JSG.i18n.t(open ? "menuClose" : "menuOpen"));
+      labelMenu(open);
       nav.classList.toggle("is-open", open);
       header.classList.toggle("menu-open", open);
       document.body.classList.toggle("no-scroll", open);
@@ -64,9 +68,9 @@
     else if (mobile.addListener) mobile.addListener(onMq);
 
     document.addEventListener("jsg:lang", function () {
-      btn.setAttribute("aria-label", JSG.i18n.t(btn.getAttribute("aria-expanded") === "true" ? "menuClose" : "menuOpen"));
+      labelMenu(btn.getAttribute("aria-expanded") === "true");
     });
-    btn.setAttribute("aria-label", JSG.i18n.t("menuOpen"));
+    labelMenu(false);
 
     // Link "pular para os projetos" leva também o foco para a seção
     document.querySelector(".skip-link").addEventListener("click", function () {
@@ -114,12 +118,21 @@
     var year = document.getElementById("year");
     if (year) year.textContent = String(new Date().getFullYear());
 
-    JSG.prefs.init();
-    JSG.hero.init();
-    JSG.projectsUI.init();
-    JSG.contactUI.init();
-    initHeader();
-    initActiveSection();
+    // Cada parte inicia sozinha: se um arquivo não carregar, as outras seguem funcionando
+    [
+      function () { JSG.prefs.init(); },
+      function () { JSG.projectsUI.init(); },
+      function () { JSG.contactUI.init(); },
+      initHeader,
+      initActiveSection,
+      function () { JSG.hero.init(); }
+    ].forEach(function (start) {
+      try {
+        start();
+      } catch (e) {
+        console.error(e);
+      }
+    });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

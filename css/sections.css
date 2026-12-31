@@ -427,7 +427,7 @@
 }
 
 .extras-list a,
-.noscript-list a {
+.projects-fallback a {
   color: var(--cyan);
   text-decoration: underline;
 }
@@ -436,7 +436,7 @@
   color: var(--text-muted);
 }
 
-.noscript-list {
+.projects-fallback:not([hidden]) {
   display: grid;
   gap: 0.5rem;
   margin-top: 1.5rem;
@@ -693,5 +693,51 @@
 @media (max-width: 640px) {
   .footer-inner {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Alto contraste do sistema ---------- */
+
+/* Sai a cena do topo, que disputaria com as cores escolhidas pelo visitante */
+@media (forced-colors: active) {
+  .city,
+  .moon,
+  .cables,
+  .rain,
+  .pause,
+  .ghost,
+  .screen::before,
+  .screen::after {
+    display: none;
+  }
+
+  .intro h1 {
+    line-height: 1.2;
+  }
+
+  .chart-row i,
+  .chart-row.is-high i {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .filter-btn[aria-pressed="true"],
+  .segmented button[aria-checked="true"],
+  .switch input:checked + .switch-track,
+  :root:lang(pt) .cv-opt[hreflang="pt-BR"],
+  :root:lang(en) .cv-opt[hreflang="en"] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .switch-track::after {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .switch input:checked + .switch-track::after {
+    background: HighlightText;
   }
 }

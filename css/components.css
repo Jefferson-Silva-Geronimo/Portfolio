@@ -431,6 +431,7 @@
   font-size: 1.45rem;
 }
 
+.filters[hidden],
 .project-group[hidden],
 .contract[hidden] {
   display: none;

@@ -5,7 +5,7 @@
    ========================================================= */
 
 (function () {
-  var JSG = window.JSG;
+  var JSG = window.JSG = window.JSG || {};
 
   JSG.hero = {
     init: function () {

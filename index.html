@@ -42,10 +42,10 @@
   <link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="css/tokens.css?v=20261231">
-  <link rel="stylesheet" href="css/base.css?v=20261231">
-  <link rel="stylesheet" href="css/components.css?v=20261231">
-  <link rel="stylesheet" href="css/sections.css?v=20261231">
+  <link rel="stylesheet" href="css/tokens.css?v=20261231b">
+  <link rel="stylesheet" href="css/base.css?v=20261231b">
+  <link rel="stylesheet" href="css/components.css?v=20261231b">
+  <link rel="stylesheet" href="css/sections.css?v=20261231b">
 
   <script type="application/ld+json">
   {
@@ -261,7 +261,7 @@
           <p class="section-sub" data-i18n="projects.sub">Meus projetos em formato de contrato: problema, o que fiz, ferramentas, resultado e fonte. Os números vêm da fonte citada em cada um.</p>
         </header>
 
-        <div class="filters" role="group" aria-label="Filtrar projetos por área" data-i18n-attr="aria-label:projects.filterLabel">
+        <div class="filters" hidden role="group" aria-label="Filtrar projetos por área" data-i18n-attr="aria-label:projects.filterLabel">
           <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" data-i18n="projects.filter.all">Todos</button>
           <button type="button" class="filter-btn" data-filter="data" aria-pressed="false" data-i18n="projects.filter.data">Dados e automação</button>
           <button type="button" class="filter-btn" data-filter="fullstack" aria-pressed="false" data-i18n="projects.filter.fullstack">Full stack</button>
@@ -269,27 +269,28 @@
         </div>
         <p class="sr-only" id="filter-status" role="status" aria-live="polite"></p>
 
-        <div class="project-group">
+        <div class="project-group" hidden>
           <h3 class="group-title" id="group-data" data-i18n="projects.group.data">Dados</h3>
           <ul class="contracts" id="projects-data" aria-labelledby="group-data"></ul>
         </div>
 
-        <div class="project-group">
+        <div class="project-group" hidden>
           <h3 class="group-title" id="group-engineering" data-i18n="projects.group.engineering">Engenharia</h3>
           <ul class="contracts" id="projects-engineering" aria-labelledby="group-engineering"></ul>
         </div>
 
-        <noscript>
-          <ul class="noscript-list">
-            <li><a href="https://github.com/Jefferson-Silva-Geronimo/superstore-sales-analysis">Superstore Sales Analysis</a></li>
-            <li><a href="https://github.com/Jefferson-Silva-Geronimo/automacao-relatorio-vendas-python">Automação de Relatórios de Vendas</a></li>
-            <li><a href="https://github.com/Jefferson-Silva-Geronimo/Projeto-PI-4-Semestre-Jefferson">AutoCenter</a></li>
-            <li><a href="https://github.com/Jefferson-Silva-Geronimo/Projeto-QA-Organizador-de-Recursos-Jefferson">Organização de Recursos</a></li>
-            <li><a href="https://github.com/Jefferson-Silva-Geronimo/SistemaDePagamentosMS">Microsserviços de Pedidos e Pagamentos</a></li>
-          </ul>
-        </noscript>
+        <!-- Lista simples, visível até os projetos completos carregarem (ou se o JavaScript falhar) -->
+        <ul class="projects-fallback" id="projects-fallback">
+          <li><a href="https://github.com/Jefferson-Silva-Geronimo/superstore-sales-analysis">Superstore Sales Analysis</a></li>
+          <li><a href="https://github.com/Jefferson-Silva-Geronimo/automacao-relatorio-vendas-python" data-i18n="projects.fallback.automation">Automação de Relatórios de Vendas</a></li>
+          <li><a href="https://github.com/Jefferson-Silva-Geronimo/Projeto-PI-4-Semestre-Jefferson">AutoCenter</a></li>
+          <li><a href="https://github.com/Jefferson-Silva-Geronimo/Projeto-QA-Organizador-de-Recursos-Jefferson" data-i18n="projects.fallback.resources">Organização de Recursos</a></li>
+          <li><a href="https://github.com/Jefferson-Silva-Geronimo/SistemaDePagamentosMS" data-i18n="projects.fallback.payments">Microsserviços de Pedidos e Pagamentos</a></li>
+          <li><a href="https://github.com/Jefferson-Silva-Geronimo/crudVeiculos-Completo" data-i18n="projects.fallback.vehicles">CRUD de Veículos</a></li>
+          <li><a href="https://github.com/Jefferson-Silva-Geronimo/ToDoList">ToDo List</a></li>
+        </ul>
 
-        <div class="extras">
+        <div class="extras" hidden>
           <h3 class="group-title" data-i18n="projects.extrasTitle">Outros projetos de estudo</h3>
           <ul class="extras-list" id="extras-list"></ul>
         </div>
@@ -558,12 +559,12 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=20261231" defer></script>
-  <script src="js/i18n.js?v=20261231" defer></script>
-  <script src="js/preferences.js?v=20261231" defer></script>
-  <script src="js/hero.js?v=20261231" defer></script>
-  <script src="js/projects.js?v=20261231" defer></script>
-  <script src="js/contact.js?v=20261231" defer></script>
-  <script src="js/main.js?v=20261231" defer></script>
+  <script src="js/data.js?v=20261231b" defer></script>
+  <script src="js/i18n.js?v=20261231b" defer></script>
+  <script src="js/preferences.js?v=20261231b" defer></script>
+  <script src="js/hero.js?v=20261231b" defer></script>
+  <script src="js/projects.js?v=20261231b" defer></script>
+  <script src="js/contact.js?v=20261231b" defer></script>
+  <script src="js/main.js?v=20261231b" defer></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
    ========================================================= */
 
 (function () {
-  var JSG = window.JSG;
+  var JSG = window.JSG = window.JSG || {};
 
   var en = {
     "skip": "Skip to projects",
@@ -62,6 +62,10 @@
     "principles.d.text": "Docker, GitHub Actions pipelines, SonarCloud analysis and Conventional Commits for a readable history.",
 
     "projects.title": "Contracts",
+    "projects.fallback.automation": "Sales Report Automation",
+    "projects.fallback.resources": "Resource Organizer",
+    "projects.fallback.payments": "Orders and Payments Microservices",
+    "projects.fallback.vehicles": "Vehicle CRUD API",
     "projects.sub": "My projects written as contracts: problem, what I did, tools, result and source. Every number comes from the source cited in each one.",
     "projects.filterLabel": "Filter projects by area",
     "projects.filter.all": "All",

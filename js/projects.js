@@ -4,7 +4,7 @@
    ========================================================= */
 
 (function () {
-  var JSG = window.JSG;
+  var JSG = window.JSG = window.JSG || {};
   var GROUPS = ["data", "engineering"];
   var activeFilter = "all";
   var lastTrigger = null;
@@ -228,6 +228,11 @@
     renderGroups();
     renderExtras();
     if (openProjectId) fillProject(byId(openProjectId));
+
+    // Projetos prontos: troca a lista simples do HTML pela versão completa
+    document.getElementById("projects-fallback").hidden = true;
+    document.querySelector(".filters").hidden = false;
+    document.querySelector(".extras").hidden = false;
   }
 
   JSG.projectsUI = {
