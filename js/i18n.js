@@ -109,6 +109,7 @@
     "edu.certs": "Certifications",
     "edu.udemy": "Hands-on Technical Support",
     "edu.moreCourses": "Other complementary courses",
+    "edu.java": "Java OOP",
     "edu.python": "Python 3, Worlds 1, 2 and 3",
     "edu.algorithms": "Algorithms",
     "edu.htmlcss": "HTML, CSS and JavaScript",
@@ -152,8 +153,8 @@
   /* Textos usados pelos scripts (não estão no HTML) */
   var ui = {
     pt: {
-      docTitle: "Jefferson Silva Geronimo | Desenvolvedor Back-end Java",
-      metaDesc: "Portfólio de Jefferson Silva Geronimo, desenvolvedor back-end Java e Spring Boot: APIs REST, microsserviços, testes automatizados, Docker e CI/CD.",
+      docTitle: "Jefferson Geronimo | Analista de Dados Júnior",
+      metaDesc: "Portfólio de Jefferson Geronimo, Analista de Dados Júnior em São Paulo: projetos de dados com Python, SQL, Excel e Power BI, e projetos de desenvolvimento.",
       motionPause: "Pausar animação",
       motionPlay: "Ligar animação",
       menuOpen: "Abrir menu",
@@ -186,8 +187,8 @@
       whatsText: "Olá, Jefferson! Vi seu portfólio e gostaria de conversar."
     },
     en: {
-      docTitle: "Jefferson Silva Geronimo | Back-end Java Developer",
-      metaDesc: "Portfolio of Jefferson Silva Geronimo, Java and Spring Boot back-end developer: REST APIs, microservices, automated testing, Docker and CI/CD.",
+      docTitle: "Jefferson Geronimo | Junior Data Analyst",
+      metaDesc: "Portfolio of Jefferson Geronimo, Junior Data Analyst in São Paulo: data projects with Python, SQL, Excel and Power BI, plus software projects.",
       motionPause: "Pause animation",
       motionPlay: "Play animation",
       menuOpen: "Open menu",
