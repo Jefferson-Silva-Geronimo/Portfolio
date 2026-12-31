@@ -39,7 +39,7 @@
       text(318, 148, "1.500+", "c-text-strong", "middle") +
       text(318, 164, "tests", "c-text", "middle") +
       '<circle class="c-ok" cx="362" cy="52" r="11"/>' +
-      '<path d="m356.5 52 3.8 3.8 6.6-7" fill="none" stroke="#0c0a09" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+      '<path d="m356.5 52 3.8 3.8 6.6-7" fill="none" stroke="#030305" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
     );
   }
 
@@ -48,7 +48,7 @@
     function box(x, y, w, h, label, accent) {
       return '<rect class="' + (accent ? "c-accent" : "c-panel") + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10"/>' +
         (accent
-          ? '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 4) + '" text-anchor="middle" fill="#fff" style="font-family:var(--font-mono);font-size:11px;font-weight:500">' + label + "</text>"
+          ? '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 4) + '" text-anchor="middle" fill="#030305" style="font-family:var(--font-mono);font-size:11px;font-weight:500">' + label + "</text>"
           : text(x + w / 2, y + h / 2 + 4, label, "c-text", "middle"));
     }
     return svg(
@@ -98,9 +98,9 @@
       '<circle class="c-accent" cx="304" cy="78" r="4"/><circle class="c-accent" cx="331" cy="78" r="4"/>' +
       rows +
       '<rect class="c-accent" x="334" y="10" width="40" height="34" rx="9"/>' +
-      '<path d="M347 24v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#fff" stroke-width="2.2"/>' +
-      '<rect x="343" y="24" width="22" height="14" rx="3" fill="#fff"/>' +
-      '<text x="354" y="34.5" text-anchor="middle" fill="#b91c1c" style="font-family:var(--font-mono);font-size:7px;font-weight:700">JWT</text>'
+      '<path d="M347 24v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#030305" stroke-width="2.2"/>' +
+      '<rect x="343" y="24" width="22" height="14" rx="3" fill="#030305"/>' +
+      '<text x="354" y="34.5" text-anchor="middle" fill="#fcee0a" style="font-family:var(--font-mono);font-size:7px;font-weight:700">JWT</text>'
     );
   }
 
@@ -117,7 +117,7 @@
       '<path class="c-panel" d="M40 52h52l22 22v96a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8V60a8 8 0 0 1 8-8z"/>' +
       '<path class="c-panel-2" d="M92 52v14a8 8 0 0 0 8 8h14z"/>' +
       '<rect class="c-accent-2" x="44" y="94" width="46" height="20" rx="5"/>' +
-      '<text x="67" y="108" text-anchor="middle" fill="#fff" style="font-family:var(--font-mono);font-size:10px;font-weight:600">CSV</text>' +
+      '<text x="67" y="108" text-anchor="middle" fill="#030305" style="font-family:var(--font-mono);font-size:10px;font-weight:600">CSV</text>' +
       '<rect class="c-muted" x="44" y="126" width="56" height="6" rx="3"/>' +
       '<rect class="c-muted" x="44" y="140" width="44" height="6" rx="3"/>' +
       '<rect class="c-muted" x="44" y="154" width="52" height="6" rx="3"/>' +
@@ -130,7 +130,7 @@
       '<rect class="c-panel" x="276" y="44" width="104" height="138" rx="12"/>' +
       sheet +
       '<rect class="c-ok" x="300" y="174" width="56" height="18" rx="9"/>' +
-      '<text x="328" y="186.5" text-anchor="middle" fill="#0c0a09" style="font-family:var(--font-mono);font-size:9.5px;font-weight:700">XLSX</text>'
+      '<text x="328" y="186.5" text-anchor="middle" fill="#030305" style="font-family:var(--font-mono);font-size:9.5px;font-weight:700">XLSX</text>'
     );
   }
 
@@ -176,7 +176,7 @@
       var y = 30 + i * 24;
       var done = i < 2;
       out += '<rect class="' + (done ? "c-accent" : "c-muted") + '" x="44" y="' + y + '" width="14" height="14" rx="4"/>' +
-        (done ? '<path d="m47.5 ' + (y + 7) + ' 2.6 2.6 4.6-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' : "") +
+        (done ? '<path d="m47.5 ' + (y + 7) + ' 2.6 2.6 4.6-5" fill="none" stroke="#030305" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' : "") +
         '<rect class="c-muted" x="66" y="' + (y + 4) + '" width="' + (84 - i * 14) + '" height="7" rx="3.5"' + (done ? ' opacity="0.55"' : "") + "/>";
     }
     return svg(out, "0 0 200 120");

@@ -1,5 +1,5 @@
 /* =========================================================
-   Preferências do visitante: tema, idioma e acessibilidade.
+   Preferências do visitante: idioma e acessibilidade.
    Salvas no navegador (localStorage) apenas por conveniência;
    o site funciona normalmente se o armazenamento estiver bloqueado.
    ========================================================= */
@@ -8,7 +8,6 @@
   var JSG = window.JSG;
   var root = document.documentElement;
   var KEY = "jsg-prefs";
-  var systemDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
   function load() {
     try {
@@ -19,6 +18,7 @@
   }
 
   var prefs = load();
+  delete prefs.theme; // o site é só escuro; ignora a escolha salva em versões antigas
 
   function save() {
     try {
@@ -30,36 +30,6 @@
     if (value === null || value === undefined || value === false) delete prefs[key];
     else prefs[key] = value;
     save();
-  }
-
-  /* ---------- Tema ---------- */
-
-  function activeTheme() {
-    if (prefs.theme === "light" || prefs.theme === "dark") return prefs.theme;
-    return systemDark && !systemDark.matches ? "light" : "dark";
-  }
-
-  function renderTheme() {
-    var theme = activeTheme();
-    root.setAttribute("data-active-theme", theme);
-    var btn = document.getElementById("theme-toggle");
-    if (btn) btn.setAttribute("aria-label", JSG.i18n.t(theme === "dark" ? "themeToLight" : "themeToDark"));
-    var meta = document.querySelectorAll('meta[name="theme-color"]');
-    meta.forEach(function (m) { m.setAttribute("content", theme === "dark" ? "#0c0a09" : "#faf7f5"); });
-  }
-
-  function toggleTheme() {
-    var next = activeTheme() === "dark" ? "light" : "dark";
-    prefs.theme = next;
-    save();
-    root.setAttribute("data-theme", next);
-    renderTheme();
-  }
-
-  if (systemDark) {
-    var onSystemChange = function () { if (!prefs.theme) renderTheme(); };
-    if (systemDark.addEventListener) systemDark.addEventListener("change", onSystemChange);
-    else if (systemDark.addListener) systemDark.addListener(onSystemChange);
   }
 
   /* ---------- Idioma ---------- */
@@ -188,13 +158,10 @@
   JSG.prefs = {
     init: function () {
       JSG.i18n.apply(initialLang());
-      renderTheme();
       renderA11y();
       initA11yPanel();
 
-      document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
       document.getElementById("lang-toggle").addEventListener("click", toggleLang);
-      document.addEventListener("jsg:lang", renderTheme);
     },
     reducedMotion: function () {
       return !!prefs.reduceMotion || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);

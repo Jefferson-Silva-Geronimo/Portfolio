@@ -163,8 +163,6 @@
     pt: {
       docTitle: "Jefferson Silva Geronimo | Desenvolvedor Back-end Java",
       metaDesc: "Portfólio de Jefferson Silva Geronimo, desenvolvedor back-end Java e Spring Boot: APIs REST, microsserviços, testes automatizados, Docker e CI/CD.",
-      themeToLight: "Ativar tema claro",
-      themeToDark: "Ativar tema escuro",
       menuOpen: "Abrir menu",
       menuClose: "Fechar menu",
       details: "Ver detalhes",
@@ -196,8 +194,6 @@
     en: {
       docTitle: "Jefferson Silva Geronimo | Back-end Java Developer",
       metaDesc: "Portfolio of Jefferson Silva Geronimo, Java and Spring Boot back-end developer: REST APIs, microservices, automated testing, Docker and CI/CD.",
-      themeToLight: "Switch to light theme",
-      themeToDark: "Switch to dark theme",
       menuOpen: "Open menu",
       menuClose: "Close menu",
       details: "View details",
