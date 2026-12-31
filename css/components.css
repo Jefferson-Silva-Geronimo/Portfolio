@@ -240,62 +240,6 @@
   padding: 0.25rem 0;
 }
 
-/* ---------- Chips ---------- */
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.3rem 0.7rem;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 400;
-  line-height: 1.4;
-}
-
-.chip-core {
-  border-color: var(--accent-border);
-  background: var(--accent-bg);
-  color: var(--text);
-}
-
-.chip-sm {
-  padding: 0.1rem 0.5rem;
-  font-size: 0.72rem;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.2rem 0.6rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.badge-live {
-  background: color-mix(in srgb, var(--success) 15%, transparent);
-  color: var(--success);
-}
-
-.badge-live::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
 /* ---------- Painel de acessibilidade ---------- */
 
 .a11y {
@@ -421,38 +365,7 @@
 /* ---------- Seções ---------- */
 
 .section {
-  padding-block: var(--space-section);
-  position: relative;
-}
-
-.section-alt {
-  background: var(--bg-alt);
-  border-block: 1px solid var(--border);
-}
-
-.section-head {
-  margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.25rem);
-}
-
-.kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 0.9rem;
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.kicker-num {
-  display: inline-grid;
-  place-items: center;
-  padding: 0.1rem 0.45rem;
-  border: 1px solid var(--accent-border);
-  font-size: 0.72rem;
+  padding-top: 80px;
 }
 
 .section-title {
@@ -465,21 +378,9 @@
 }
 
 .section-sub {
-  margin-top: 1rem;
+  max-width: 70ch;
+  margin: 18px 0 24px;
   color: var(--text-muted);
-  font-size: var(--fs-md);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1rem;
-}
-
-.legend {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: var(--fs-sm);
-  color: var(--text-subtle);
 }
 
 /* ---------- Filtros ---------- */
@@ -820,7 +721,7 @@
 }
 
 .optional {
-  color: var(--text-subtle);
+  color: var(--text-muted);
   font-weight: 400;
 }
 
@@ -882,7 +783,7 @@
 
 .field-count {
   margin-left: auto;
-  color: var(--text-subtle);
+  color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: 0.75rem;
 }

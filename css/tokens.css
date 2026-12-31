@@ -17,17 +17,13 @@
   --font-display: "Chakra Petch", "Barlow", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 
-  --fs-xs: 0.78rem;
   --fs-sm: 0.9rem;
   --fs-base: 1.0625rem;
   --fs-md: 1.125rem;
-  --fs-lg: 1.3rem;
   --fs-xl: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
   --fs-2xl: clamp(1.9rem, 1.2rem + 2.6vw, 3rem);
-  --fs-hero: clamp(2.4rem, 1.5rem + 4vw, 4.4rem);
 
-  /* Espaçamento */
-  --space-section: clamp(4.5rem, 3rem + 6vw, 8rem);
+  /* Espaçamento e movimento */
   --gutter: clamp(1rem, 0.5rem + 2.5vw, 1.75rem);
   --max-width: 1180px;
   --header-h: 72px;
@@ -37,7 +33,6 @@
 
   /* Cores */
   --bg: #030305;
-  --bg-alt: #030305;
   --surface: #08080d;
   --surface-2: #0e0e15;
   --surface-3: #1c1c26;
@@ -45,18 +40,15 @@
   --border-strong: #6a6a76;   /* campos e controles: contraste de 3:1 com o fundo */
   --text: #dddcd5;
   --text-muted: #98978f;
-  --text-subtle: #98978f;
   --accent: #fcee0a;          /* amarelo */
   --accent-2: #ff2a6d;        /* magenta */
   --cyan: #02d7f2;
-  --accent-bg: rgba(252, 238, 10, 0.1);
   --accent-border: rgba(252, 238, 10, 0.5);
   --on-accent: #030305;       /* texto sobre amarelo: sempre escuro */
   --success: var(--cyan);
   --danger: var(--accent-2);
   --focus: var(--cyan);
   --shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-  --shadow-sm: none;
 
   color-scheme: dark;
 }
