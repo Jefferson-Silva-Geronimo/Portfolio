@@ -140,7 +140,6 @@
     "footer.github": "GitHub (opens in a new tab)",
     "footer.linkedin": "LinkedIn (opens in a new tab)",
     "footer.top": "Back to top ↑",
-    "footer.made": "Handcrafted with HTML, CSS and JavaScript.",
 
     "dialog.close": "Close details",
     "dialog.problem": "Problem",
