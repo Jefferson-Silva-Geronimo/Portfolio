@@ -143,7 +143,7 @@ JSG.projects = [
     type: { pt: "Aplicativo móvel", en: "Mobile app" },
     status: { pt: "MVP, não publicado", en: "MVP, not released" },
     brief: {
-      pt: "Centro automotivo com agendamento informal, orçamento de boca e sem controle integrado.",
+      pt: "Centro automotivo com agendamento informal, orçamento verbal e sem controle integrado.",
       en: "Auto service center with informal scheduling, verbal quotes and no integrated control."
     },
     work: {
@@ -168,7 +168,7 @@ JSG.projects = [
       en: "App for an auto service center and car wash, with its own API and database. Built as the Capstone Project for my Systems Analysis and Development degree at Senac. The MVP is done but has not been released yet."
     },
     problem: {
-      pt: "O agendamento era informal, o orçamento era feito de boca e não havia um controle que ligasse agenda, serviço e caixa.",
+      pt: "O agendamento era informal, o orçamento era verbal e não havia um controle que ligasse agenda, serviço e caixa.",
       en: "Scheduling was informal, quotes were verbal, and nothing connected the schedule, the service and the cash register."
     },
     highlights: {
@@ -263,7 +263,7 @@ JSG.projects = [
       pt: "Separei o sistema em quatro aplicações: descoberta de serviços, gateway, pedidos e pagamentos.",
       en: "Split the system into four applications: service discovery, gateway, orders and payments."
     },
-    result: { pt: "Circuit Breaker para evitar falha em cascata.", en: "Circuit Breaker to prevent cascading failures." },
+    result: { pt: "Circuit Breaker entre os serviços, para evitar falha em cascata.", en: "Circuit Breaker between the services, to prevent cascading failures." },
     source: { pt: "Fonte: README do repositório.", en: "Source: repository README." },
     toolsShort: ["Java", "Spring Cloud", "Eureka", "OpenFeign", "Resilience4j", "MySQL", "Flyway"],
     description: {

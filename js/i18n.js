@@ -85,7 +85,7 @@
     "exp.rs.1": "Issued invoices and created orders for picking goods and preparing shipments, keeping the operational flow running.",
     "exp.rs.2": "Served customers and sales representatives and supported internal operational requests.",
 
-    "skills.title": "Skill sheet",
+    "skills.title": "Skills",
     "skills.data": "Data and automation",
     "skills.data.list": "Python, SQL, Pandas, NumPy, Excel (pivot tables), Power BI, Matplotlib, Seaborn, Jupyter",
     "skills.db": "Databases",
