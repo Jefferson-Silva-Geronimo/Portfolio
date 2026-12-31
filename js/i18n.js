@@ -103,7 +103,7 @@
     "edu.title": "Education and certifications",
     "edu.degreeType": "Associate degree (technology)",
     "edu.degree": "Systems Analysis and Development",
-    "edu.date": "Expected completion: Jul 2027",
+    "edu.date": "Feb 2025 to Jul 2027 (expected)",
     "edu.desc": "Object-oriented programming, databases, software engineering and quality, web and mobile development, and agile methodologies.",
     "edu.certs": "Certifications",
     "edu.udemy": "Hands-on Technical Support",
