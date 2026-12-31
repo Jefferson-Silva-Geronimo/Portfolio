@@ -108,31 +108,6 @@
     }
   }
 
-  /* ---------- Progresso do curso ---------- */
-
-  function initCourseProgress() {
-    var bar = document.getElementById("course-progress");
-    var label = document.getElementById("course-progress-label");
-    if (!bar) return;
-
-    var start = new Date(2025, 1, 1).getTime();   // fev/2025
-    var end = new Date(2027, 6, 31).getTime();    // jul/2027
-    var pct = Math.round(Math.min(Math.max((Date.now() - start) / (end - start), 0), 1) * 100);
-
-    function render() {
-      var text = JSG.i18n.t("progress", { p: pct });
-      bar.setAttribute("aria-valuenow", String(pct));
-      bar.setAttribute("aria-valuetext", text);
-      if (label) label.textContent = text;
-    }
-
-    render();
-    requestAnimationFrame(function () {
-      bar.style.setProperty("--progress", pct + "%");
-    });
-    document.addEventListener("jsg:lang", render);
-  }
-
   /* ---------- Início ---------- */
 
   function init() {
@@ -145,7 +120,6 @@
     JSG.contactUI.init();
     initHeader();
     initActiveSection();
-    initCourseProgress();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

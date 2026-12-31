@@ -484,23 +484,8 @@
   margin-top: 10px;
 }
 
-.progress {
-  position: relative;
-  height: 8px;
-  margin-top: 1.25rem;
-  background: var(--surface-3);
-  overflow: hidden;
-}
-
-.progress-bar {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: var(--progress, 0%);
-  background: var(--accent);
-}
-
-.progress + .source {
-  margin: 0.4rem 0 1rem;
+.edu-grid .mono + p {
+  margin-top: 1rem;
 }
 
 .more-courses {
