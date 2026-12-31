@@ -54,3 +54,7 @@ Abra o `index.html` no navegador ou use um servidor simples:
 ```bash
 python -m http.server 8000
 ```
+
+## Ao publicar mudanças
+
+Se alterar algum arquivo de `css/` ou `js/`, troque o número `?v=` em todos os links do `index.html`. Assim, quem já visitou o site recebe os arquivos novos em vez dos guardados pelo navegador.
